@@ -1,0 +1,401 @@
+customer_id,customer_name,segment,city,state,signup_date
+C0001,Isla Brown,Consumer,Brisbane,QLD,2024-05-18
+C0002,Noah Smith,Enterprise,Perth,WA,2023-10-27
+C0003,Mia Wright,Consumer,Sydney,NSW,2025-03-29
+C0004,Olivia Taylor,Consumer,Perth,WA,2024-03-23
+C0005,Grace Brown,Consumer,Perth,WA,2022-11-12
+C0006,Ava Nguyen,Consumer,Sydney,NSW,2025-06-05
+C0007,Amelia Robinson,Consumer,Perth,WA,2025-01-08
+C0008,Zara Patel,Small Business,Melbourne,VIC,2025-01-29
+C0009,Amelia Singh,Consumer,Perth,WA,2024-03-11
+C0010,Oscar Taylor,Consumer,Canberra,ACT,2022-08-31
+C0011,Ruby Williams,Consumer,Melbourne,VIC,2023-02-02
+C0012,Priya Walker,Consumer,Brisbane,QLD,2025-03-16
+C0013,Lucas Martin,Enterprise,Melbourne,VIC,2025-02-03
+C0014,Grace Walker,Small Business,Canberra,ACT,2024-11-30
+C0015,Mia Wright,Consumer,Melbourne,VIC,2025-01-24
+C0016,Ava Wilson,Enterprise,Melbourne,VIC,2025-05-27
+C0017,Arjun Young,Consumer,Sydney,NSW,2023-05-14
+C0018,Wei Williams,Consumer,Melbourne,VIC,2025-06-01
+C0019,Lucas Lee,Small Business,Adelaide,SA,2024-07-22
+C0020,Mei Chen,Consumer,Brisbane,QLD,2025-04-09
+C0021,Liam Li,Small Business,Hobart,TAS,2022-12-25
+C0022,Liam Kelly,Small Business,Newcastle,NSW,2025-02-14
+C0023,Mei Taylor,Consumer,Melbourne,VIC,2025-05-18
+C0024,Mei Campbell,Consumer,Brisbane,QLD,2025-06-03
+C0025,Mei Smith,Consumer,Sydney,NSW,2022-10-27
+C0026,Leo Singh,Consumer,Brisbane,QLD,2023-12-27
+C0027,Kai Kumar,Small Business,Sydney,NSW,2025-01-15
+C0028,Isla Li,Enterprise,Adelaide,SA,2024-08-26
+C0029,Ethan Lee,Consumer,Melbourne,VIC,2022-07-23
+C0030,Sofia Kelly,Enterprise,Hobart,TAS,2025-02-22
+C0031,Priya Brown,Small Business,Melbourne,VIC,2023-07-22
+C0032,Henry Young,Consumer,Sydney,NSW,2023-06-14
+C0033,Amelia Nguyen,Consumer,Sydney,NSW,2025-03-30
+C0034,Wei Patel,Consumer,Canberra,ACT,2023-02-16
+C0035,Wei Singh,Small Business,Brisbane,QLD,2025-02-13
+C0036,Lucas Lee,Small Business,Adelaide,SA,2024-09-24
+C0037,Lucas Wright,Consumer,Melbourne,VIC,2025-02-25
+C0038,Liam Singh,Consumer,Darwin,NT,2024-01-20
+C0039,Ava Harris,Consumer,Sydney,NSW,2024-06-28
+C0040,Hamish Brown,Enterprise,Sydney,NSW,2022-08-03
+C0041,Henry Taylor,Enterprise,Sydney,NSW,2025-02-04
+C0042,Jack Walker,Consumer,Melbourne,VIC,2025-02-04
+C0043,Leo Lee,Consumer,Sydney,NSW,2025-02-18
+C0044,Isla Patel,Small Business,Perth,WA,2025-03-06
+C0045,Noah Martin,Enterprise,Melbourne,VIC,2025-01-30
+C0046,Mei Taylor,Consumer,Sydney,NSW,2022-08-12
+C0047,Ethan Williams,Consumer,Sydney,NSW,2025-01-01
+C0048,Henry Young,Consumer,Perth,WA,2023-05-29
+C0049,Zara Clarke,Small Business,Brisbane,QLD,2023-05-15
+C0050,Henry Chen,Consumer,Melbourne,VIC,2025-01-26
+C0051,Amelia Smith,Small Business,Melbourne,VIC,2024-02-13
+C0052,Hamish Patel,Enterprise,Melbourne,VIC,2025-03-17
+C0053,Henry Thompson,Consumer,Brisbane,QLD,2024-10-23
+C0054,Ethan Wright,Consumer,Melbourne,VIC,2024-02-27
+C0055,Isla Chen,Small Business,Brisbane,QLD,2025-04-17
+C0056,Leo Campbell,Consumer,Sydney,NSW,2025-02-04
+C0057,Mei Kumar,Consumer,Sydney,NSW,2025-01-10
+C0058,Arjun Chen,Enterprise,Sydney,NSW,2023-03-24
+C0059,Jack Harris,Consumer,Sydney,NSW,2024-04-08
+C0060,Sofia Wilson,Consumer,Brisbane,QLD,2024-10-16
+C0061,Arjun Wilson,Small Business,Brisbane,QLD,2025-01-09
+C0062,Oscar Patel,Consumer,Sydney,NSW,2025-02-10
+C0063,Arjun Campbell,Small Business,Perth,WA,2023-06-08
+C0064,Jack Lee,Enterprise,Perth,WA,2024-07-19
+C0065,Lucas Singh,Small Business,Sydney,NSW,2023-11-07
+C0066,Noah Kumar,Small Business,Melbourne,VIC,2022-07-23
+C0067,Henry Singh,Small Business,Sydney,NSW,2024-02-24
+C0068,Amelia Chen,Consumer,Sydney,NSW,2022-07-31
+C0069,Grace Smith,Consumer,Melbourne,VIC,2025-01-31
+C0070,Noah Brown,Enterprise,Sydney,NSW,2024-04-05
+C0071,Ethan Clarke,Consumer,Brisbane,QLD,2025-04-05
+C0072,Sofia Lee,Enterprise,Sydney,NSW,2024-11-17
+C0073,Kai Li,Enterprise,Sydney,NSW,2022-12-27
+C0074,Ethan Martin,Consumer,Sydney,NSW,2025-03-13
+C0075,Leo Li,Consumer,Perth,WA,2025-10-29
+C0076,Mia Lee,Consumer,Melbourne,VIC,2024-08-24
+C0077,Ethan Young,Consumer,Perth,WA,2025-04-11
+C0078,Mia Lee,Consumer,Melbourne,VIC,2024-03-14
+C0079,Priya Li,Small Business,Adelaide,SA,2023-10-07
+C0080,Lucas Williams,Consumer,Sydney,NSW,2025-01-07
+C0081,Henry Li,Small Business,Melbourne,VIC,2025-01-07
+C0082,Henry Kumar,Small Business,Melbourne,VIC,2024-11-15
+C0083,Zara Patel,Small Business,Brisbane,QLD,2023-03-29
+C0084,Ruby Smith,Consumer,Perth,WA,2024-08-03
+C0085,Henry Taylor,Small Business,Newcastle,NSW,2025-06-14
+C0086,Henry Brown,Small Business,Adelaide,SA,2023-06-11
+C0087,Ethan Martin,Small Business,Melbourne,VIC,2025-03-25
+C0088,Arjun Robinson,Enterprise,Gold Coast,QLD,2025-01-02
+C0089,Ava Singh,Consumer,Melbourne,VIC,2025-05-20
+C0090,Ruby Singh,Consumer,Canberra,ACT,2025-08-09
+C0091,Grace Martin,Consumer,Melbourne,VIC,2024-03-29
+C0092,Sofia Wilson,Consumer,Newcastle,NSW,2023-12-06
+C0093,Priya Lee,Consumer,Perth,WA,2023-06-26
+C0094,Zara Smith,Small Business,Sydney,NSW,2022-11-05
+C0095,Oscar Kelly,Small Business,Canberra,ACT,2024-12-26
+C0096,Hamish Robinson,Small Business,Adelaide,SA,2025-03-13
+C0097,Arjun Kumar,Enterprise,Adelaide,SA,2024-03-28
+C0098,Kai Taylor,Consumer,Sydney,NSW,2025-03-13
+C0099,Olivia Walker,Enterprise,Canberra,ACT,2025-02-14
+C0100,Isla Harris,Small Business,Brisbane,QLD,2023-10-21
+C0101,Grace Martin,Consumer,Sydney,NSW,2023-09-24
+C0102,Ava Williams,Consumer,Adelaide,SA,2025-03-13
+C0103,Henry Wright,Small Business,Melbourne,VIC,2024-01-09
+C0104,Henry Patel,Enterprise,Sydney,NSW,2024-12-01
+C0105,Lucas Brown,Small Business,Canberra,ACT,2023-09-05
+C0106,Jack Campbell,Consumer,Brisbane,QLD,2025-02-12
+C0107,Jack Kelly,Small Business,Brisbane,QLD,2022-09-16
+C0108,Chloe Walker,Consumer,Sydney,NSW,2023-02-08
+C0109,Henry Brown,Consumer,Gold Coast,QLD,2025-01-20
+C0110,Zara Nguyen,Consumer,Perth,WA,2025-03-03
+C0111,Ruby Martin,Consumer,Melbourne,VIC,2023-08-02
+C0112,Oscar Wright,Consumer,Sydney,NSW,2023-10-16
+C0113,Kai Clarke,Consumer,Newcastle,NSW,2024-07-05
+C0114,Wei Harris,Consumer,Hobart,TAS,2025-03-26
+C0115,Henry Williams,Small Business,Melbourne,VIC,2022-08-13
+C0116,Ethan Li,Consumer,Melbourne,VIC,2025-04-11
+C0117,Wei Patel,Consumer,Melbourne,VIC,2025-01-23
+C0118,Sofia Chen,Consumer,Melbourne,VIC,2023-05-02
+C0119,Kai Lee,Consumer,Brisbane,QLD,2024-04-29
+C0120,Sofia Kumar,Small Business,Melbourne,VIC,2025-01-01
+C0121,Sofia Singh,Consumer,Melbourne,VIC,2023-11-14
+C0122,Oscar Lee,Consumer,Melbourne,VIC,2023-07-08
+C0123,Ava Kelly,Consumer,Darwin,NT,2023-09-25
+C0124,Kai Robinson,Consumer,Sydney,NSW,2024-09-01
+C0125,Wei Chen,Small Business,Gold Coast,QLD,2022-12-07
+C0126,Liam Patel,Enterprise,Perth,WA,2024-03-18
+C0127,Hamish Wilson,Consumer,Melbourne,VIC,2023-01-07
+C0128,Ruby Kumar,Enterprise,Melbourne,VIC,2025-01-02
+C0129,Priya Martin,Consumer,Sydney,NSW,2023-08-30
+C0130,Liam Williams,Consumer,Sydney,NSW,2025-04-14
+C0131,Isla Wilson,Consumer,Melbourne,VIC,2025-02-24
+C0132,Liam Robinson,Enterprise,Adelaide,SA,2024-04-22
+C0133,Mei Walker,Small Business,Adelaide,SA,2025-01-02
+C0134,Leo Young,Consumer,Melbourne,VIC,2025-04-27
+C0135,Ruby Patel,Small Business,Brisbane,QLD,2025-02-18
+C0136,Amelia Taylor,Consumer,Melbourne,VIC,2023-06-16
+C0137,Noah Singh,Consumer,Sydney,NSW,2025-05-03
+C0138,Lucas Singh,Consumer,Melbourne,VIC,2025-01-07
+C0139,Arjun Brown,Small Business,Gold Coast,QLD,2025-01-12
+C0140,Amelia Nguyen,Small Business,Brisbane,QLD,2025-02-01
+C0141,Leo Harris,Consumer,Sydney,NSW,2025-02-28
+C0142,Mei Robinson,Small Business,Sydney,NSW,2025-01-14
+C0143,Kai Martin,Consumer,Melbourne,VIC,2023-10-17
+C0144,Zara Young,Consumer,Brisbane,QLD,2023-02-11
+C0145,Zara Nguyen,Enterprise,Gold Coast,QLD,2025-01-22
+C0146,Ava Taylor,Consumer,Adelaide,SA,2023-10-07
+C0147,Wei Thompson,Consumer,Darwin,NT,2025-04-04
+C0148,Grace Lee,Consumer,Melbourne,VIC,2024-07-21
+C0149,Noah Harris,Consumer,Perth,WA,2025-03-06
+C0150,Chloe Clarke,Consumer,Sydney,NSW,2022-11-02
+C0151,Arjun Nguyen,Consumer,Adelaide,SA,2025-03-30
+C0152,Priya Nguyen,Consumer,Sydney,NSW,2025-08-25
+C0153,Sofia Kumar,Consumer,Sydney,NSW,2025-04-29
+C0154,Sofia Taylor,Enterprise,Sydney,NSW,2025-02-11
+C0155,Liam Harris,Consumer,Melbourne,VIC,2024-05-16
+C0156,Leo Clarke,Small Business,Gold Coast,QLD,2022-12-30
+C0157,Henry Harris,Consumer,Perth,WA,2023-09-06
+C0158,Kai Wilson,Consumer,Brisbane,QLD,2025-12-20
+C0159,Grace Clarke,Consumer,Canberra,ACT,2025-05-07
+C0160,Zara Li,Consumer,Melbourne,VIC,2025-05-06
+C0161,Grace Robinson,Consumer,Melbourne,VIC,2024-01-14
+C0162,Sofia Singh,Consumer,Adelaide,SA,2025-05-07
+C0163,Grace Kumar,Consumer,Brisbane,QLD,2025-02-14
+C0164,Ruby Wilson,Small Business,Perth,WA,2023-02-22
+C0165,Grace Brown,Consumer,Melbourne,VIC,2023-05-08
+C0166,Olivia Wilson,Consumer,Canberra,ACT,2023-09-22
+C0167,Ava Martin,Small Business,Melbourne,VIC,2023-09-09
+C0168,Lucas Robinson,Consumer,Brisbane,QLD,2024-01-31
+C0169,Hamish Nguyen,Consumer,Melbourne,VIC,2025-06-02
+C0170,Henry Williams,Consumer,Brisbane,QLD,2025-06-09
+C0171,Priya Taylor,Consumer,Melbourne,VIC,2025-02-10
+C0172,Noah Kelly,Enterprise,Perth,WA,2022-10-09
+C0173,Zara Li,Consumer,Melbourne,VIC,2023-11-07
+C0174,Chloe Campbell,Consumer,Adelaide,SA,2022-07-25
+C0175,Priya Wright,Consumer,Perth,WA,2025-01-06
+C0176,Priya Kelly,Consumer,Sydney,NSW,2022-10-01
+C0177,Zara Kelly,Consumer,Perth,WA,2024-01-14
+C0178,Leo Patel,Consumer,Brisbane,QLD,2022-08-20
+C0179,Zara Thompson,Small Business,Darwin,NT,2023-12-08
+C0180,Lucas Walker,Enterprise,Brisbane,QLD,2022-09-05
+C0181,Ethan Kumar,Consumer,Melbourne,VIC,2025-02-20
+C0182,Ethan Thompson,Enterprise,Canberra,ACT,2025-01-01
+C0183,Kai Li,Consumer,Sydney,NSW,2022-11-20
+C0184,Ruby Nguyen,Consumer,Perth,WA,2023-03-31
+C0185,Amelia Kelly,Consumer,Melbourne,VIC,2025-05-15
+C0186,Hamish Thompson,Consumer,Melbourne,VIC,2022-10-19
+C0187,Wei Kelly,Enterprise,Brisbane,QLD,2025-01-05
+C0188,Isla Singh,Consumer,Perth,WA,2024-10-16
+C0189,Oscar Williams,Small Business,Canberra,ACT,2025-01-04
+C0190,Oscar Li,Consumer,Adelaide,SA,2023-09-24
+C0191,Oscar Brown,Consumer,Perth,WA,2023-03-20
+C0192,Grace Campbell,Consumer,Perth,WA,2025-11-15
+C0193,Ruby Lee,Consumer,Sydney,NSW,2025-09-20
+C0194,Liam Brown,Consumer,Sydney,NSW,2023-08-16
+C0195,Lucas Robinson,Consumer,Sydney,NSW,2023-12-19
+C0196,Ruby Brown,Small Business,Melbourne,VIC,2023-11-04
+C0197,Noah Thompson,Small Business,Canberra,ACT,2025-01-22
+C0198,Liam Li,Consumer,Sydney,NSW,2023-12-27
+C0199,Chloe Chen,Enterprise,Melbourne,VIC,2025-02-28
+C0200,Amelia Li,Consumer,Sydney,NSW,2025-01-21
+C0201,Grace Singh,Small Business,Sydney,NSW,2025-02-17
+C0202,Hamish Patel,Small Business,Darwin,NT,2022-09-05
+C0203,Isla Campbell,Small Business,Brisbane,QLD,2022-11-01
+C0204,Hamish Chen,Small Business,Sydney,NSW,2024-08-21
+C0205,Olivia Thompson,Consumer,Adelaide,SA,2025-01-01
+C0206,Ava Nguyen,Consumer,Adelaide,SA,2024-07-07
+C0207,Wei Harris,Consumer,Sydney,NSW,2024-10-28
+C0208,Henry Campbell,Consumer,Adelaide,SA,2023-08-05
+C0209,Leo Harris,Small Business,Sydney,NSW,2025-01-05
+C0210,Arjun Li,Consumer,Perth,WA,2025-03-09
+C0211,Grace Campbell,Small Business,Sydney,NSW,2024-10-11
+C0212,Hamish Martin,Consumer,Sydney,NSW,2025-02-10
+C0213,Ethan Lee,Consumer,Melbourne,VIC,2023-08-03
+C0214,Hamish Patel,Small Business,Sydney,NSW,2025-04-21
+C0215,Priya Walker,Enterprise,Melbourne,VIC,2022-09-07
+C0216,Ava Thompson,Consumer,Melbourne,VIC,2023-02-20
+C0217,Amelia Williams,Small Business,Gold Coast,QLD,2024-09-30
+C0218,Hamish Nguyen,Small Business,Melbourne,VIC,2024-08-21
+C0219,Arjun Thompson,Consumer,Brisbane,QLD,2024-08-29
+C0220,Noah Kelly,Enterprise,Canberra,ACT,2022-12-25
+C0221,Isla Li,Consumer,Brisbane,QLD,2025-02-16
+C0222,Oscar Brown,Small Business,Melbourne,VIC,2023-06-12
+C0223,Ethan Campbell,Consumer,Adelaide,SA,2025-07-02
+C0224,Olivia Taylor,Consumer,Perth,WA,2025-04-10
+C0225,Olivia Taylor,Small Business,Melbourne,VIC,2025-01-12
+C0226,Kai Wright,Consumer,Canberra,ACT,2024-08-09
+C0227,Arjun Harris,Consumer,Hobart,TAS,2023-12-13
+C0228,Ethan Williams,Consumer,Melbourne,VIC,2025-01-10
+C0229,Lucas Williams,Consumer,Newcastle,NSW,2025-02-20
+C0230,Arjun Chen,Small Business,Melbourne,VIC,2023-10-07
+C0231,Leo Li,Consumer,Sydney,NSW,2024-09-10
+C0232,Henry Walker,Consumer,Perth,WA,2025-02-16
+C0233,Isla Chen,Consumer,Darwin,NT,2024-05-30
+C0234,Jack Wilson,Consumer,Melbourne,VIC,2023-10-19
+C0235,Lucas Thompson,Small Business,Melbourne,VIC,2022-09-01
+C0236,Priya Williams,Small Business,Sydney,NSW,2024-12-13
+C0237,Arjun Kelly,Consumer,Canberra,ACT,2025-03-09
+C0238,Ethan Harris,Consumer,Sydney,NSW,2022-10-04
+C0239,Liam Singh,Enterprise,Canberra,ACT,2022-08-21
+C0240,Leo Martin,Consumer,Melbourne,VIC,2022-07-25
+C0241,Liam Clarke,Small Business,Sydney,NSW,2023-03-25
+C0242,Ruby Wilson,Enterprise,Brisbane,QLD,2022-12-19
+C0243,Isla Wright,Consumer,Sydney,NSW,2023-04-26
+C0244,Zara Young,Enterprise,Sydney,NSW,2025-03-21
+C0245,Ethan Martin,Enterprise,Melbourne,VIC,2025-03-07
+C0246,Wei Harris,Small Business,Canberra,ACT,2024-10-24
+C0247,Mei Williams,Small Business,Brisbane,QLD,2025-01-23
+C0248,Leo Williams,Consumer,Melbourne,VIC,2022-09-03
+C0249,Mei Walker,Enterprise,Perth,WA,2023-05-04
+C0250,Priya Young,Consumer,Melbourne,VIC,2025-02-12
+C0251,Noah Harris,Consumer,Perth,WA,2024-07-31
+C0252,Amelia Clarke,Enterprise,Sydney,NSW,2023-01-01
+C0253,Mei Clarke,Consumer,Perth,WA,2025-03-16
+C0254,Arjun Martin,Consumer,Brisbane,QLD,2025-08-07
+C0255,Amelia Martin,Consumer,Perth,WA,2025-10-14
+C0256,Lucas Campbell,Small Business,Sydney,NSW,2022-12-22
+C0257,Oscar Kelly,Consumer,Canberra,ACT,2025-05-05
+C0258,Sofia Williams,Small Business,Hobart,TAS,2023-05-03
+C0259,Lucas Li,Consumer,Melbourne,VIC,2025-05-11
+C0260,Oscar Smith,Consumer,Newcastle,NSW,2025-02-11
+C0261,Wei Patel,Consumer,Melbourne,VIC,2022-11-09
+C0262,Liam Clarke,Consumer,Sydney,NSW,2022-08-21
+C0263,Lucas Martin,Small Business,Adelaide,SA,2025-02-08
+C0264,Jack Taylor,Small Business,Canberra,ACT,2025-01-10
+C0265,Kai Harris,Small Business,Canberra,ACT,2025-02-16
+C0266,Ethan Kelly,Consumer,Sydney,NSW,2025-09-27
+C0267,Leo Kumar,Small Business,Adelaide,SA,2024-05-02
+C0268,Priya Harris,Consumer,Newcastle,NSW,2025-05-23
+C0269,Jack Patel,Small Business,Adelaide,SA,2023-10-31
+C0270,Wei Thompson,Consumer,Adelaide,SA,2023-03-17
+C0271,Leo Williams,Consumer,Brisbane,QLD,2025-04-17
+C0272,Arjun Williams,Consumer,Adelaide,SA,2025-02-01
+C0273,Olivia Lee,Consumer,Gold Coast,QLD,2024-01-10
+C0274,Oscar Singh,Consumer,Sydney,NSW,2024-10-10
+C0275,Grace Wilson,Enterprise,Sydney,NSW,2025-01-24
+C0276,Sofia Kumar,Consumer,Sydney,NSW,2025-05-23
+C0277,Mia Wilson,Consumer,Melbourne,VIC,2024-04-14
+C0278,Leo Singh,Small Business,Brisbane,QLD,2024-09-10
+C0279,Ethan Harris,Consumer,Melbourne,VIC,2022-10-12
+C0280,Olivia Wright,Small Business,Sydney,NSW,2023-07-03
+C0281,Olivia Campbell,Consumer,Brisbane,QLD,2023-10-20
+C0282,Amelia Clarke,Consumer,Melbourne,VIC,2023-02-17
+C0283,Mei Robinson,Consumer,Hobart,TAS,2023-08-01
+C0284,Oscar Chen,Small Business,Sydney,NSW,2023-12-02
+C0285,Kai Li,Consumer,Perth,WA,2024-04-30
+C0286,Isla Nguyen,Small Business,Brisbane,QLD,2025-01-03
+C0287,Sofia Kumar,Consumer,Melbourne,VIC,2025-01-21
+C0288,Priya Nguyen,Small Business,Brisbane,QLD,2022-10-30
+C0289,Grace Kelly,Consumer,Melbourne,VIC,2024-11-20
+C0290,Noah Wright,Enterprise,Brisbane,QLD,2024-04-17
+C0291,Ava Brown,Consumer,Sydney,NSW,2025-02-14
+C0292,Chloe Martin,Consumer,Adelaide,SA,2023-10-09
+C0293,Mei Chen,Consumer,Hobart,TAS,2022-10-08
+C0294,Jack Robinson,Small Business,Adelaide,SA,2023-04-26
+C0295,Leo Harris,Consumer,Melbourne,VIC,2024-03-05
+C0296,Priya Nguyen,Consumer,Brisbane,QLD,2025-03-08
+C0297,Ava Wright,Enterprise,Perth,WA,2025-01-13
+C0298,Chloe Thompson,Enterprise,Darwin,NT,2023-03-21
+C0299,Isla Campbell,Small Business,Brisbane,QLD,2024-12-01
+C0300,Ruby Thompson,Consumer,Perth,WA,2024-05-05
+C0301,Lucas Harris,Enterprise,Melbourne,VIC,2024-07-28
+C0302,Isla Clarke,Consumer,Gold Coast,QLD,2025-11-17
+C0303,Olivia Taylor,Consumer,Melbourne,VIC,2024-09-07
+C0304,Ava Harris,Consumer,Melbourne,VIC,2025-03-19
+C0305,Mia Brown,Small Business,Sydney,NSW,2025-01-11
+C0306,Priya Williams,Consumer,Sydney,NSW,2023-01-02
+C0307,Sofia Williams,Enterprise,Adelaide,SA,2025-01-17
+C0308,Sofia Wright,Consumer,Brisbane,QLD,2024-07-24
+C0309,Isla Singh,Consumer,Sydney,NSW,2024-06-10
+C0310,Priya Robinson,Consumer,Adelaide,SA,2025-02-09
+C0311,Sofia Kumar,Enterprise,Sydney,NSW,2023-11-21
+C0312,Isla Martin,Small Business,Brisbane,QLD,2025-03-09
+C0313,Isla Robinson,Consumer,Perth,WA,2025-07-24
+C0314,Mei Nguyen,Consumer,Brisbane,QLD,2025-09-15
+C0315,Grace Singh,Consumer,Canberra,ACT,2024-07-20
+C0316,Ava Patel,Enterprise,Melbourne,VIC,2025-01-21
+C0317,Ethan Robinson,Consumer,Brisbane,QLD,2024-02-26
+C0318,Isla Taylor,Small Business,Sydney,NSW,2025-01-14
+C0319,Noah Smith,Small Business,Perth,WA,2025-06-27
+C0320,Ruby Patel,Enterprise,Sydney,NSW,2025-01-21
+C0321,Ruby Robinson,Consumer,Adelaide,SA,2025-02-22
+C0322,Lucas Walker,Enterprise,Melbourne,VIC,2022-09-30
+C0323,Arjun Kumar,Consumer,Melbourne,VIC,2023-10-09
+C0324,Sofia Martin,Consumer,Melbourne,VIC,2022-08-03
+C0325,Oscar Clarke,Small Business,Perth,WA,2025-04-21
+C0326,Priya Singh,Consumer,Brisbane,QLD,2024-04-03
+C0327,Arjun Singh,Consumer,Sydney,NSW,2025-02-11
+C0328,Kai Martin,Enterprise,Hobart,TAS,2025-02-07
+C0329,Wei Kelly,Consumer,Sydney,NSW,2025-01-10
+C0330,Henry Patel,Consumer,Melbourne,VIC,2023-09-21
+C0331,Ruby Li,Consumer,Brisbane,QLD,2023-05-01
+C0332,Isla Chen,Consumer,Melbourne,VIC,2025-01-08
+C0333,Noah Young,Small Business,Perth,WA,2023-11-18
+C0334,Mei Harris,Consumer,Brisbane,QLD,2023-12-03
+C0335,Liam Wilson,Consumer,Adelaide,SA,2025-03-09
+C0336,Hamish Thompson,Consumer,Hobart,TAS,2025-04-28
+C0337,Noah Nguyen,Consumer,Adelaide,SA,2023-08-08
+C0338,Priya Wilson,Small Business,Sydney,NSW,2025-01-11
+C0339,Grace Taylor,Consumer,Brisbane,QLD,2023-04-15
+C0340,Grace Clarke,Small Business,Melbourne,VIC,2025-02-24
+C0341,Wei Smith,Consumer,Adelaide,SA,2025-03-01
+C0342,Leo Wright,Small Business,Melbourne,VIC,2025-02-28
+C0343,Zara Singh,Consumer,Sydney,NSW,2025-04-02
+C0344,Kai Campbell,Consumer,Perth,WA,2023-03-29
+C0345,Noah Young,Consumer,Adelaide,SA,2025-08-28
+C0346,Arjun Wilson,Consumer,Gold Coast,QLD,2024-02-15
+C0347,Wei Nguyen,Consumer,Melbourne,VIC,2023-04-16
+C0348,Mei Walker,Consumer,Perth,WA,2025-03-22
+C0349,Hamish Thompson,Consumer,Melbourne,VIC,2025-02-09
+C0350,Ethan Kumar,Small Business,Perth,WA,2025-01-15
+C0351,Leo Kelly,Consumer,Sydney,NSW,2025-02-19
+C0352,Oscar Robinson,Small Business,Perth,WA,2023-08-29
+C0353,Zara Li,Small Business,Gold Coast,QLD,2024-08-30
+C0354,Isla Kelly,Enterprise,Brisbane,QLD,2024-01-14
+C0355,Ruby Chen,Enterprise,Sydney,NSW,2023-10-07
+C0356,Hamish Chen,Consumer,Perth,WA,2025-04-09
+C0357,Noah Li,Small Business,Sydney,NSW,2025-04-08
+C0358,Arjun Martin,Consumer,Newcastle,NSW,2024-09-21
+C0359,Hamish Taylor,Consumer,Perth,WA,2025-01-06
+C0360,Ruby Patel,Enterprise,Melbourne,VIC,2025-01-01
+C0361,Amelia Wright,Consumer,Adelaide,SA,2024-11-02
+C0362,Jack Lee,Consumer,Brisbane,QLD,2025-02-08
+C0363,Wei Taylor,Consumer,Newcastle,NSW,2025-03-28
+C0364,Olivia Kelly,Enterprise,Gold Coast,QLD,2025-01-08
+C0365,Priya Wright,Consumer,Brisbane,QLD,2025-10-19
+C0366,Priya Chen,Consumer,Brisbane,QLD,2025-06-12
+C0367,Ruby Chen,Consumer,Sydney,NSW,2023-09-20
+C0368,Zara Li,Consumer,Perth,WA,2024-03-05
+C0369,Arjun Clarke,Consumer,Adelaide,SA,2025-01-27
+C0370,Wei Martin,Consumer,Melbourne,VIC,2024-08-11
+C0371,Ava Martin,Consumer,Gold Coast,QLD,2023-10-02
+C0372,Oscar Singh,Small Business,Melbourne,VIC,2023-03-04
+C0373,Lucas Clarke,Consumer,Sydney,NSW,2023-11-13
+C0374,Ruby Kelly,Enterprise,Gold Coast,QLD,2025-03-21
+C0375,Isla Harris,Consumer,Melbourne,VIC,2025-01-26
+C0376,Wei Robinson,Small Business,Perth,WA,2023-06-19
+C0377,Amelia Clarke,Small Business,Adelaide,SA,2025-05-29
+C0378,Liam Nguyen,Small Business,Melbourne,VIC,2023-06-04
+C0379,Isla Taylor,Enterprise,Adelaide,SA,2023-07-02
+C0380,Sofia Young,Consumer,Melbourne,VIC,2024-06-05
+C0381,Priya Wilson,Enterprise,Melbourne,VIC,2024-11-06
+C0382,Lucas Kelly,Consumer,Brisbane,QLD,2023-09-16
+C0383,Zara Williams,Consumer,Perth,WA,2025-08-12
+C0384,Amelia Kumar,Consumer,Sydney,NSW,2024-11-01
+C0385,Kai Wright,Consumer,Sydney,NSW,2025-04-01
+C0386,Chloe Walker,Consumer,Hobart,TAS,2025-03-19
+C0387,Ruby Thompson,Enterprise,Sydney,NSW,2025-01-21
+C0388,Kai Singh,Enterprise,Sydney,NSW,2024-08-24
+C0389,Lucas Robinson,Small Business,Canberra,ACT,2025-01-10
+C0390,Oscar Wilson,Consumer,Melbourne,VIC,2023-09-18
+C0391,Noah Li,Enterprise,Melbourne,VIC,2025-01-08
+C0392,Henry Patel,Small Business,Melbourne,VIC,2025-01-17
+C0393,Sofia Nguyen,Consumer,Sydney,NSW,2023-02-13
+C0394,Mia Nguyen,Consumer,Sydney,NSW,2023-06-29
+C0395,Zara Martin,Enterprise,Sydney,NSW,2022-12-14
+C0396,Leo Wilson,Small Business,Brisbane,QLD,2025-02-13
+C0397,Noah Robinson,Consumer,Darwin,NT,2024-03-26
+C0398,Lucas Lee,Small Business,Gold Coast,QLD,2025-02-16
+C0399,Lucas Walker,Consumer,Brisbane,QLD,2023-03-15
+C0400,Leo Walker,Consumer,Adelaide,SA,2024-08-02

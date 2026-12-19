@@ -1,0 +1,44 @@
+# GenQuery settings.
+# Edit this file and restart the app to apply changes.
+# Secrets (the API key) do NOT go here: they go in the .env file.
+
+app:
+  name: GenQuery                    # shown in the browser tab and the UI
+  tagline: Ask your data anything   # shown on the landing page and empty states
+  host: 127.0.0.1                   # use 0.0.0.0 to reach it from other devices on your network
+  port: 8000
+  open_browser: true                # open the app in the browser when it starts
+
+llm:
+  provider: gemini
+  # Free-tier options at the time of writing: gemini-3.5-flash-lite (highest daily
+  # quota), gemini-3.8-flash, gemini-4-hydrogen. Your real quotas are listed at
+  # https://aistudio.google.com/rate-limit
+  model: gemini-3.5-flash-lite
+  api_key_env: GEMINI_API_KEY       # name of the variable in .env that holds the key
+  timeout_seconds: 60
+  max_sql_retries: 1                # extra AI calls allowed to fix a failing query
+  summarize_results: true           # false = skip the written answer and save one AI call per question
+  history_turns: 4                  # earlier questions sent along so follow-ups keep context
+
+storage:
+  # App data: file list, metadata and chat history. SQLite needs no setup.
+  # To move to hosted Postgres later, put the connection string here, for example
+  # postgresql+psycopg://user:password@host/dbname  (and pip install "psycopg[binary]")
+  database_url: sqlite:///data/genquery.db
+
+data:
+  dir: data                         # uploads and local databases live here
+  max_upload_mb: 100
+  allowed_extensions: [.csv, .tsv, .xlsx, .parquet]
+
+query:
+  max_result_rows: 1000             # rows sent to the screen for one answer
+  timeout_seconds: 30               # a query running longer than this is cancelled
+  summary_sample_rows: 30           # result rows the AI sees when writing the answer
+  export_max_rows: 100000           # rows in a CSV export
+
+metadata:
+  ai_descriptions: true             # false = profile files without any AI call
+  sample_values_per_column: 5       # example values kept per column
+  suggested_questions: 4            # starter questions generated per table

@@ -1,0 +1,501 @@
+employee_id,full_name,department,job_title,office,hire_date,annual_salary,performance_rating,is_remote,status
+E0001,Hamish Brown,Sales,Sales Representative,Melbourne,2024-08-07,66750,5,true,Active
+E0002,Zara Brown,Sales,Sales Representative,Singapore,2023-11-15,85000,4,false,Active
+E0003,Leo Lee,Sales,Sales Manager,Sydney,2019-01-16,137500,4,false,Active
+E0004,Sofia Williams,Engineering,Senior Software Engineer,Brisbane,2020-10-06,189500,3,false,Active
+E0005,Tane Taylor,Sales,Account Executive,Brisbane,2023-02-14,105500,2,false,Active
+E0006,Mei Lee,Sales,Sales Representative,Sydney,2024-04-19,75750,3,false,Active
+E0007,Grace Martin,Customer Support,Support Team Lead,Brisbane,2024-01-14,97000,3,false,Active
+E0008,Kai Tan,Engineering,Software Engineer,Melbourne,2024-12-03,141750,5,false,Active
+E0009,Jack Campbell,Sales,Account Executive,Sydney,2018-08-18,93750,3,false,Active
+E0010,Chloe Robinson,Sales,Sales Manager,Sydney,2023-06-17,138750,4,false,Active
+E0011,Isla Williams,Sales,Sales Representative,Sydney,2026-03-06,72250,4,true,Active
+E0012,Ethan Young,Engineering,Software Engineer,Melbourne,2020-04-25,113000,4,true,Active
+E0013,Daniel Li,Customer Support,Support Agent,Perth,2026-04-11,67500,3,false,Active
+E0014,Priya Taylor,Sales,Sales Representative,Sydney,2026-10-25,84000,,true,Active
+E0015,Daniel Patel,Engineering,Software Engineer,Brisbane,2022-05-23,114500,,false,Left
+E0016,Priya Kumar,Customer Support,Support Agent,Melbourne,2019-12-19,57500,3,false,Active
+E0017,Mei Thompson,Sales,Account Executive,Sydney,2023-08-12,124750,5,false,Active
+E0018,Tom Taylor,Customer Support,Support Agent,Melbourne,2025-12-04,62000,4,false,Active
+E0019,Daniel Patel,Engineering,QA Analyst,Auckland,2026-10-26,116000,,true,Active
+E0020,Tane Chen,Engineering,Software Engineer,Melbourne,2025-02-26,117250,4,false,Active
+E0021,Oscar Williams,Operations,Operations Manager,Sydney,2026-08-18,119500,,false,Active
+E0022,Tom Wright,Sales,Sales Manager,Melbourne,2024-04-22,135250,,false,Active
+E0023,Arjun Rossi,Sales,Account Executive,Brisbane,2020-11-18,95500,4,false,Active
+E0024,Isla Smith,Sales,Sales Manager,Sydney,2025-02-11,159750,4,true,Active
+E0025,Isla Smith,People,People Partner,Sydney,2022-04-12,103000,4,false,Left
+E0026,Ava Patel,Sales,Account Executive,Sydney,2025-10-18,105250,4,false,Active
+E0027,Lucas Young,Finance,Accountant,Auckland,2025-03-21,94500,3,false,Active
+E0028,Jack Campbell,Customer Support,Support Agent,Sydney,2018-07-20,59750,3,false,Active
+E0029,Tane O'Brien,Customer Support,Support Agent,Sydney,2023-08-17,56750,3,true,Active
+E0030,Priya Martin,Sales,Account Executive,Brisbane,2025-05-10,122250,4,true,Active
+E0031,Mei Chen,Sales,Account Executive,Singapore,2023-07-19,102750,4,true,Active
+E0032,Lucas Kelly,Sales,Sales Representative,Perth,2021-04-15,89750,3,false,Active
+E0033,Henry Ngata,Engineering,QA Analyst,Singapore,2026-09-16,102500,,false,Active
+E0034,Chloe Martin,Customer Support,Support Agent,Melbourne,2024-12-26,66250,3,false,Active
+E0035,Ethan Kelly,Customer Support,Support Agent,Melbourne,2018-07-16,57000,2,false,Active
+E0036,Jack Chen,Finance,Accountant,Perth,2021-08-01,104000,3,false,Active
+E0037,Sofia Martin,Engineering,Software Engineer,Sydney,2026-05-27,108500,4,true,On Leave
+E0038,Ethan Singh,Engineering,Software Engineer,Sydney,2019-08-20,112750,3,true,Active
+E0039,Henry Brown,Operations,Operations Coordinator,Singapore,2020-02-17,68250,2,false,Active
+E0040,Jack Chen,Sales,Account Executive,Melbourne,2021-09-30,91000,5,true,Active
+E0041,Priya Brown,Sales,Sales Manager,Brisbane,2023-08-06,157500,4,false,On Leave
+E0042,Mia Tan,People,People Partner,Perth,2021-01-15,84250,3,false,Active
+E0043,Jack Nguyen,Engineering,Software Engineer,Sydney,2025-03-23,129250,5,false,Active
+E0044,Priya Smith,Engineering,Software Engineer,Sydney,2023-03-04,126000,5,true,Active
+E0045,Chloe Williams,People,People Partner,Melbourne,2022-05-01,96000,,false,Active
+E0046,Zara Nguyen,Marketing,Marketing Coordinator,Melbourne,2025-09-26,71500,3,true,Active
+E0047,Fatima Campbell,Customer Support,Support Team Lead,Melbourne,2024-08-24,88250,4,false,Active
+E0048,Mei Wright,Customer Support,Support Agent,Melbourne,2025-10-15,71000,3,false,Active
+E0049,Fatima Tan,Finance,Financial Analyst,Brisbane,2025-10-19,109500,2,true,Active
+E0050,Olivia Wright,People,People Partner,Melbourne,2023-02-09,87750,3,true,Active
+E0051,Amelia Ngata,Marketing,Marketing Coordinator,Perth,2023-10-03,70000,4,false,Active
+E0052,Daniel Walker,Marketing,Marketing Coordinator,Sydney,2024-08-04,71000,4,false,Active
+E0053,Leo Campbell,Engineering,Software Engineer,Brisbane,2021-05-31,105750,3,true,Left
+E0054,Leo Harris,Engineering,Software Engineer,Melbourne,2023-05-29,112500,5,true,Active
+E0055,Mei Harris,Engineering,Software Engineer,Singapore,2021-09-29,129750,3,false,Active
+E0056,Isla Campbell,Customer Support,Support Agent,Auckland,2023-09-02,71250,3,true,Active
+E0057,Wei Li,Sales,Account Executive,Melbourne,2022-08-24,109250,4,false,Active
+E0058,Chloe Brown,Engineering,Software Engineer,Singapore,2022-01-20,117500,4,false,Active
+E0059,Zara Williams,Sales,Sales Representative,Melbourne,2026-11-27,78500,,false,Active
+E0060,Isla Singh,Engineering,Software Engineer,Singapore,2024-09-04,132750,4,true,Active
+E0061,Tom Robinson,People,Recruiter,Melbourne,2025-09-14,93000,2,false,Active
+E0062,Tom Robinson,Customer Support,Support Agent,Sydney,2026-01-30,70000,3,true,Active
+E0063,Wei Robinson,Marketing,Content Designer,Brisbane,2022-09-29,78750,3,true,Active
+E0064,Aroha Harris,Operations,Operations Coordinator,Melbourne,2021-02-01,77500,3,true,Active
+E0065,Fatima Smith,Engineering,Software Engineer,Perth,2021-06-16,131250,3,false,Active
+E0066,Oscar Wilson,Engineering,Senior Software Engineer,Brisbane,2023-06-22,183750,4,false,Active
+E0067,Leo Smith,Engineering,Software Engineer,Sydney,2022-09-10,132000,4,false,Active
+E0068,Hui Min Clarke,Customer Support,Support Agent,Auckland,2022-08-16,69250,3,true,Active
+E0069,Kai Tan,Customer Support,Support Agent,Brisbane,2026-07-18,69500,,true,Active
+E0070,Sofia Kelly,Engineering,Software Engineer,Singapore,2024-01-04,145000,3,false,Active
+E0071,Chloe Chen,Engineering,Software Engineer,Sydney,2023-09-03,143250,1,true,Left
+E0072,Mei Singh,Engineering,Software Engineer,Melbourne,2025-11-19,106750,5,false,Active
+E0073,Ava Singh,Engineering,Software Engineer,Brisbane,2024-10-06,128500,3,true,Active
+E0074,Kai Clarke,Sales,Account Executive,Sydney,2020-11-13,121500,5,false,Active
+E0075,Ethan Kumar,Engineering,Software Engineer,Brisbane,2025-05-11,119250,3,false,Active
+E0076,Ethan Wilson,Customer Support,Support Team Lead,Melbourne,2019-02-28,79750,,true,Active
+E0077,Jack Martin,Marketing,Marketing Coordinator,Sydney,2019-12-10,78750,4,true,Active
+E0078,Olivia Williams,Sales,Sales Representative,Sydney,2022-02-12,76000,3,false,Active
+E0079,Tane Lee,Marketing,Marketing Coordinator,Sydney,2025-05-31,77000,3,false,Active
+E0080,Henry Rossi,Sales,Account Executive,Brisbane,2023-04-16,115750,2,true,Active
+E0081,Grace Thompson,Operations,Operations Coordinator,Sydney,2025-04-08,79500,2,false,Active
+E0082,Tane Wright,Operations,Operations Coordinator,Singapore,2025-02-03,62000,1,false,Active
+E0083,Arjun Kumar,People,Recruiter,Sydney,2022-08-01,85750,3,false,Active
+E0084,Grace Harris,Finance,Financial Analyst,Melbourne,2024-04-14,100000,4,false,Active
+E0085,Jack Lee,Sales,Account Executive,Auckland,2023-05-07,94500,3,true,Active
+E0086,Arjun Harris,Sales,Account Executive,Brisbane,2023-01-27,105000,4,false,Active
+E0087,Oscar Chen,Engineering,QA Analyst,Perth,2021-10-12,96250,3,true,Active
+E0088,Ava Singh,Engineering,QA Analyst,Melbourne,2020-10-08,97250,4,true,Active
+E0089,Priya Thompson,Engineering,Software Engineer,Sydney,2026-03-03,123750,3,true,Active
+E0090,Jack Harris,Finance,Accountant,Brisbane,2019-06-16,102750,4,false,Active
+E0091,Isla Nguyen,Customer Support,Support Agent,Sydney,2021-01-24,63000,2,false,On Leave
+E0092,Ethan Kelly,Finance,Financial Analyst,Sydney,2022-10-07,97000,4,false,Active
+E0093,Amelia Wright,Engineering,Software Engineer,Sydney,2023-11-13,149500,3,false,Active
+E0094,Arjun Lee,Sales,Sales Representative,Sydney,2025-04-03,89500,5,false,Active
+E0095,Arjun Brown,Marketing,Marketing Coordinator,Auckland,2018-03-31,74750,4,false,Active
+E0096,Chloe Williams,Engineering,Software Engineer,Brisbane,2020-04-12,128500,4,true,Active
+E0097,Aroha Rossi,Engineering,Software Engineer,Perth,2019-05-07,117500,3,false,Active
+E0098,Amelia Tan,Operations,Operations Coordinator,Brisbane,2024-04-15,65000,4,false,Active
+E0099,Noah Walker,Customer Support,Support Agent,Singapore,2023-04-12,60000,3,true,Active
+E0100,Aroha Li,Marketing,Marketing Manager,Sydney,2018-12-15,135500,2,false,Active
+E0101,Arjun Walker,Customer Support,Support Agent,Brisbane,2022-11-09,69250,4,true,Active
+E0102,Hui Min Harris,People,People Partner,Auckland,2023-01-27,105750,3,true,Active
+E0103,Noah Nguyen,Sales,Sales Representative,Brisbane,2023-01-12,67500,5,false,Active
+E0104,Tane Wilson,Engineering,Senior Software Engineer,Sydney,2026-03-31,154000,5,false,Active
+E0105,Tom Rossi,Engineering,Engineering Manager,Sydney,2023-06-04,235250,4,true,Active
+E0106,Fatima Harris,Customer Support,Support Agent,Sydney,2022-01-18,71000,5,false,Active
+E0107,Chloe Taylor,Customer Support,Support Agent,Brisbane,2022-06-18,63750,4,false,Active
+E0108,Oscar Harris,Marketing,Marketing Coordinator,Melbourne,2023-09-21,80500,4,false,Active
+E0109,Chloe Thompson,Customer Support,Support Team Lead,Brisbane,2025-03-16,89500,3,true,Active
+E0110,Leo Wright,Customer Support,Support Team Lead,Singapore,2021-10-21,96500,5,false,Active
+E0111,Arjun Clarke,Marketing,Marketing Coordinator,Melbourne,2021-10-03,63500,3,true,Active
+E0112,Oscar Robinson,Engineering,Software Engineer,Sydney,2022-04-26,142250,3,true,Active
+E0113,Sofia Wilson,Finance,Accountant,Melbourne,2018-06-14,80000,4,false,Active
+E0114,Hamish Thompson,Sales,Sales Representative,Brisbane,2018-05-23,83500,3,false,Active
+E0115,Chloe Taylor,Engineering,QA Analyst,Sydney,2019-01-01,91750,5,true,Active
+E0116,Ruby Clarke,Customer Support,Support Agent,Brisbane,2022-10-20,68250,4,true,Active
+E0117,Sofia Robinson,Sales,Sales Representative,Sydney,2026-03-18,78750,4,false,Active
+E0118,Noah Brown,Sales,Sales Representative,Melbourne,2019-11-05,88750,5,false,Active
+E0119,Tom Clarke,Engineering,Senior Software Engineer,Singapore,2024-10-18,168750,4,false,Active
+E0120,Kai Patel,Operations,Operations Coordinator,Singapore,2021-06-23,70250,3,false,Active
+E0121,Hui Min Robinson,Sales,Account Executive,Melbourne,2026-06-02,123750,4,false,Active
+E0122,Ethan Young,Marketing,Content Designer,Sydney,2021-11-27,80250,3,true,Active
+E0123,Noah Wilson,Operations,Operations Coordinator,Brisbane,2020-04-09,61250,,false,Active
+E0124,Hui Min Robinson,Engineering,Senior Software Engineer,Auckland,2022-05-22,154000,5,false,Active
+E0125,Daniel Rossi,Sales,Sales Representative,Perth,2020-12-02,67750,4,false,Active
+E0126,Grace Martin,Engineering,Software Engineer,Melbourne,2025-05-03,106250,3,false,Active
+E0127,Wei Kelly,Marketing,Marketing Manager,Brisbane,2025-06-01,116750,4,true,Active
+E0128,Sofia Williams,Engineering,Software Engineer,Brisbane,2019-01-25,123250,3,true,Active
+E0129,Wei Tan,Marketing,Marketing Manager,Perth,2018-03-14,126750,5,false,Left
+E0130,Sofia Singh,Sales,Account Executive,Melbourne,2020-06-17,97000,5,false,Active
+E0131,Liam Walker,People,People Partner,Singapore,2019-11-02,103750,2,false,Active
+E0132,Chloe Wright,Engineering,Software Engineer,Sydney,2026-04-15,134250,2,false,Active
+E0133,Daniel Harris,Customer Support,Support Agent,Brisbane,2024-02-06,65250,3,false,Active
+E0134,Henry Clarke,Customer Support,Support Agent,Sydney,2023-03-11,64500,4,false,Active
+E0135,Oscar Taylor,Marketing,Marketing Manager,Sydney,2025-02-07,127000,3,false,Left
+E0136,Isla Rossi,Engineering,Senior Software Engineer,Melbourne,2020-11-04,169000,3,true,Active
+E0137,Chloe Rossi,Engineering,Software Engineer,Melbourne,2022-08-06,119000,4,false,Active
+E0138,Tom Lee,Engineering,Senior Software Engineer,Perth,2022-09-25,187500,4,true,Active
+E0139,Daniel Singh,Marketing,Marketing Manager,Brisbane,2025-06-13,122750,3,false,Active
+E0140,Ruby Taylor,Engineering,Software Engineer,Sydney,2025-07-04,132000,3,true,Active
+E0141,Grace O'Brien,Sales,Account Executive,Sydney,2026-02-07,121250,5,true,Active
+E0142,Mia Clarke,Engineering,Senior Software Engineer,Melbourne,2026-08-10,186750,,true,Active
+E0143,Grace Lee,Sales,Sales Representative,Perth,2025-07-29,79500,3,false,Active
+E0144,Oscar Wright,Marketing,Marketing Coordinator,Sydney,2026-10-25,70750,,false,Active
+E0145,Zara Chen,Engineering,QA Analyst,Sydney,2024-06-09,99500,4,false,Active
+E0146,Isla O'Brien,Engineering,QA Analyst,Sydney,2022-08-17,115500,4,true,Active
+E0147,Hui Min Rossi,Engineering,Engineering Manager,Auckland,2022-04-20,214750,5,false,Active
+E0148,Sofia Walker,Marketing,Marketing Coordinator,Brisbane,2025-07-07,75500,4,false,Active
+E0149,Wei Lee,Marketing,Marketing Coordinator,Brisbane,2024-08-16,64500,4,false,Left
+E0150,Tane Wilson,Finance,Accountant,Melbourne,2025-10-22,89000,4,true,Active
+E0151,Isla Singh,People,People Partner,Sydney,2021-05-18,94250,3,true,On Leave
+E0152,Tane Williams,Marketing,Marketing Coordinator,Brisbane,2026-03-22,79500,4,false,Active
+E0153,Fatima Brown,Marketing,Marketing Coordinator,Melbourne,2025-03-26,70250,3,false,Active
+E0154,Henry Kumar,Customer Support,Support Agent,Sydney,2026-04-25,55000,3,true,Active
+E0155,Lucas Williams,Sales,Sales Representative,Sydney,2023-03-22,76500,4,true,Active
+E0156,Mei Kumar,Marketing,Marketing Manager,Melbourne,2022-02-08,124000,2,false,Active
+E0157,Mei Robinson,Sales,Account Executive,Perth,2022-05-31,103250,3,false,Active
+E0158,Grace Clarke,Engineering,Software Engineer,Singapore,2022-04-27,137250,3,true,Active
+E0159,Ruby Williams,Engineering,Software Engineer,Perth,2025-01-13,107500,3,false,Active
+E0160,Hui Min Kumar,Customer Support,Support Agent,Brisbane,2019-11-19,56750,4,false,Active
+E0161,Lucas Williams,Customer Support,Support Agent,Sydney,2024-12-01,69500,4,true,Active
+E0162,Olivia Thompson,Finance,Accountant,Auckland,2019-10-15,82250,4,false,Active
+E0163,Ruby Young,Sales,Sales Representative,Singapore,2022-01-01,66500,3,false,Active
+E0164,Amelia Smith,Marketing,Marketing Coordinator,Brisbane,2024-11-29,81000,4,false,Left
+E0165,Mia Wilson,Sales,Sales Representative,Brisbane,2019-10-21,78500,1,false,Active
+E0166,Olivia Chen,People,People Partner,Perth,2026-01-30,87750,3,false,Left
+E0167,Aroha Williams,Sales,Account Executive,Sydney,2024-11-27,125500,4,false,Left
+E0168,Olivia Wright,Engineering,Engineering Manager,Brisbane,2025-01-23,224500,,true,Active
+E0169,Noah Martin,Marketing,Marketing Coordinator,Melbourne,2026-01-10,80250,4,false,Active
+E0170,Jack Wright,People,People Partner,Auckland,2026-08-16,95250,,false,Active
+E0171,Noah Campbell,Operations,Operations Manager,Singapore,2023-12-28,126250,5,false,Active
+E0172,Henry Walker,Engineering,QA Analyst,Melbourne,2024-02-14,102000,4,false,Active
+E0173,Zara O'Brien,Engineering,Software Engineer,Auckland,2021-07-02,107500,3,true,On Leave
+E0174,Tane Rossi,People,People Partner,Melbourne,2026-10-04,104750,,false,Active
+E0175,Aroha Ngata,Engineering,Senior Software Engineer,Singapore,2025-08-09,164750,3,true,Active
+E0176,Chloe Harris,Marketing,Marketing Manager,Melbourne,2024-02-19,149250,,false,Active
+E0177,Mei Martin,Engineering,Senior Software Engineer,Melbourne,2026-04-05,187500,3,true,Active
+E0178,Aroha Clarke,Finance,Accountant,Auckland,2024-01-27,85750,2,false,Active
+E0179,Ethan Smith,Engineering,Senior Software Engineer,Melbourne,2025-07-16,183000,4,true,Active
+E0180,Tom O'Brien,Finance,Accountant,Sydney,2024-02-20,81000,5,false,Active
+E0181,Jack Walker,People,People Partner,Sydney,2018-11-26,81500,2,false,Active
+E0182,Ruby Walker,Sales,Account Executive,Singapore,2026-03-31,95750,3,false,Active
+E0183,Jack Thompson,People,People Partner,Singapore,2022-08-21,103000,3,true,Active
+E0184,Noah Chen,Sales,Sales Manager,Perth,2026-04-23,160750,2,true,Active
+E0185,Aroha Wright,Operations,Operations Coordinator,Sydney,2021-10-29,70250,3,false,Active
+E0186,Fatima Smith,Sales,Sales Representative,Melbourne,2025-09-03,71000,4,true,Active
+E0187,Aroha Harris,Engineering,Senior Software Engineer,Singapore,2022-06-21,174500,4,false,Active
+E0188,Isla Martin,Sales,Account Executive,Sydney,2023-04-25,93500,3,false,On Leave
+E0189,Olivia Chen,Sales,Sales Representative,Brisbane,2022-11-04,74250,3,true,Active
+E0190,Noah Wright,Sales,Sales Manager,Auckland,2019-12-14,143500,4,false,Active
+E0191,Henry Singh,Marketing,Marketing Manager,Sydney,2022-12-14,133500,3,true,Active
+E0192,Mei Martin,People,People Partner,Melbourne,2024-07-09,94000,1,false,Active
+E0193,Zara Taylor,Engineering,Software Engineer,Sydney,2026-05-10,116500,4,true,Active
+E0194,Aroha Chen,Customer Support,Support Team Lead,Sydney,2026-03-18,82250,4,false,Active
+E0195,Arjun Ngata,Customer Support,Support Agent,Auckland,2019-04-29,71500,4,true,Active
+E0196,Wei Wilson,Finance,Accountant,Auckland,2018-06-25,86500,3,false,Left
+E0197,Oscar Clarke,Engineering,Senior Software Engineer,Singapore,2024-01-19,183000,2,true,Active
+E0198,Zara O'Brien,Finance,Finance Manager,Auckland,2025-06-26,153500,5,false,Active
+E0199,Amelia Singh,Sales,Sales Representative,Brisbane,2023-10-09,70250,,true,Active
+E0200,Mia Chen,Finance,Accountant,Sydney,2019-09-26,97000,4,false,Active
+E0201,Ava Brown,Sales,Sales Representative,Melbourne,2019-09-14,83500,4,false,Active
+E0202,Isla Li,Sales,Sales Representative,Brisbane,2024-03-04,88750,3,false,Active
+E0203,Noah Walker,Customer Support,Support Agent,Singapore,2024-03-18,56500,4,true,Active
+E0204,Tane Martin,Sales,Sales Representative,Auckland,2026-10-18,82750,,true,Active
+E0205,Ruby Smith,People,Recruiter,Melbourne,2021-05-15,86750,3,false,Active
+E0206,Tom Harris,Customer Support,Support Agent,Brisbane,2022-11-11,56250,2,false,Active
+E0207,Ethan Brown,Customer Support,Support Agent,Sydney,2023-10-22,71500,1,true,Active
+E0208,Tom Clarke,Engineering,Software Engineer,Auckland,2020-07-18,110250,3,true,Active
+E0209,Leo Chen,Engineering,Software Engineer,Sydney,2021-10-12,110500,4,true,Active
+E0210,Oscar Harris,Marketing,Marketing Coordinator,Auckland,2022-08-01,71500,4,false,Active
+E0211,Zara Walker,Engineering,Software Engineer,Sydney,2023-08-01,127500,3,false,Active
+E0212,Noah O'Brien,Sales,Sales Representative,Sydney,2026-02-20,82500,2,false,Active
+E0213,Liam Clarke,Engineering,Software Engineer,Sydney,2023-01-06,148250,4,true,Active
+E0214,Hui Min Clarke,Sales,Account Executive,Sydney,2024-05-08,120250,3,false,Active
+E0215,Hamish Young,Marketing,Marketing Coordinator,Sydney,2019-10-27,74500,5,false,Active
+E0216,Priya Tan,Marketing,Marketing Manager,Melbourne,2024-04-14,137500,3,false,Active
+E0217,Wei Walker,Sales,Sales Representative,Melbourne,2025-07-15,70750,4,false,Active
+E0218,Hui Min Campbell,Sales,Sales Representative,Auckland,2025-10-07,75250,3,false,On Leave
+E0219,Tom Robinson,Engineering,Software Engineer,Perth,2023-12-23,139250,4,true,Active
+E0220,Lucas Thompson,Marketing,Marketing Coordinator,Melbourne,2023-03-18,62250,4,false,Active
+E0221,Fatima Patel,Sales,Sales Representative,Singapore,2023-12-13,80500,3,false,On Leave
+E0222,Oscar Martin,Customer Support,Support Agent,Melbourne,2025-04-06,57250,4,false,Active
+E0223,Fatima Lee,Operations,Operations Coordinator,Brisbane,2025-10-05,76750,3,false,Active
+E0224,Oscar Young,Engineering,Software Engineer,Singapore,2024-06-13,145500,4,false,Active
+E0225,Chloe Brown,Engineering,Senior Software Engineer,Brisbane,2023-11-20,192750,1,true,Active
+E0226,Isla Young,Customer Support,Support Team Lead,Sydney,2026-04-02,97250,2,true,Active
+E0227,Hui Min Harris,Engineering,Software Engineer,Brisbane,2020-08-01,108750,4,false,Active
+E0228,Ruby Brown,Engineering,Software Engineer,Auckland,2021-08-13,142250,2,true,Active
+E0229,Noah Harris,Engineering,Software Engineer,Sydney,2022-08-29,120250,3,true,Left
+E0230,Leo Lee,Finance,Accountant,Brisbane,2026-04-09,93750,5,true,Active
+E0231,Sofia Kumar,Customer Support,Support Agent,Sydney,2022-10-21,62750,2,true,Active
+E0232,Grace Robinson,Engineering,QA Analyst,Auckland,2022-08-29,100500,3,true,Active
+E0233,Leo Thompson,Finance,Accountant,Sydney,2021-04-30,79000,3,true,Active
+E0234,Tane Wilson,Engineering,Software Engineer,Melbourne,2020-11-07,134750,4,false,Active
+E0235,Mia Kelly,Sales,Account Executive,Singapore,2022-07-03,122250,3,false,Active
+E0236,Oscar Robinson,Operations,Operations Manager,Sydney,2024-03-15,137500,3,false,Active
+E0237,Chloe Smith,Sales,Sales Representative,Brisbane,2021-07-27,83000,3,true,Active
+E0238,Fatima Brown,Marketing,Content Designer,Sydney,2021-03-15,86500,4,false,Active
+E0239,Chloe Kelly,Marketing,Marketing Coordinator,Melbourne,2021-09-25,76750,4,false,Active
+E0240,Lucas Tan,Engineering,Software Engineer,Melbourne,2018-10-04,131250,1,false,Active
+E0241,Leo Brown,People,People Partner,Sydney,2026-04-26,99250,4,false,Active
+E0242,Chloe Ngata,Engineering,Software Engineer,Sydney,2020-11-13,124750,4,false,Active
+E0243,Lucas Li,Engineering,Software Engineer,Brisbane,2023-08-24,105000,2,false,Active
+E0244,Henry Li,Operations,Operations Manager,Sydney,2024-02-15,125250,3,false,Active
+E0245,Hui Min Singh,Engineering,Senior Software Engineer,Sydney,2022-08-22,155750,3,false,Active
+E0246,Ruby Harris,Sales,Sales Representative,Melbourne,2024-11-11,86500,4,false,Active
+E0247,Sofia Rossi,Operations,Operations Coordinator,Melbourne,2025-05-14,65500,4,false,Active
+E0248,Arjun Williams,Customer Support,Support Agent,Sydney,2019-03-27,64750,3,false,Active
+E0249,Isla Wright,Sales,Account Executive,Melbourne,2018-03-31,109000,3,false,Active
+E0250,Jack Li,Engineering,Senior Software Engineer,Brisbane,2019-12-31,188250,5,false,Active
+E0251,Noah Nguyen,Engineering,Senior Software Engineer,Auckland,2018-05-31,169250,3,false,Active
+E0252,Jack Robinson,Engineering,Software Engineer,Sydney,2023-03-30,105500,3,false,Active
+E0253,Ruby Kumar,Marketing,Marketing Coordinator,Singapore,2025-03-18,77500,3,false,Active
+E0254,Ruby Tan,Operations,Operations Coordinator,Sydney,2024-06-07,67750,2,false,Active
+E0255,Mei Li,Sales,Sales Representative,Sydney,2022-06-05,90000,4,false,Active
+E0256,Isla Robinson,Sales,Account Executive,Auckland,2022-04-30,106000,3,true,Active
+E0257,Mia Kumar,Customer Support,Support Team Lead,Melbourne,2024-12-24,83000,5,false,Active
+E0258,Chloe Williams,Engineering,Software Engineer,Singapore,2020-03-25,133000,3,true,Active
+E0259,Isla Kelly,Engineering,Senior Software Engineer,Sydney,2025-11-05,153500,4,true,Active
+E0260,Jack Walker,Sales,Account Executive,Sydney,2025-10-18,118250,4,false,Active
+E0261,Hamish Wright,Sales,Sales Representative,Auckland,2023-08-13,77750,5,false,Active
+E0262,Zara Lee,Engineering,Senior Software Engineer,Singapore,2024-04-19,180750,4,true,Active
+E0263,Kai Harris,Customer Support,Support Agent,Brisbane,2025-12-10,59500,4,false,Active
+E0264,Liam Singh,Sales,Sales Representative,Sydney,2023-12-23,71250,4,true,Active
+E0265,Wei Singh,Engineering,Software Engineer,Melbourne,2023-09-21,119250,4,false,Active
+E0266,Tane Harris,Operations,Operations Coordinator,Sydney,2025-12-18,76000,4,false,Active
+E0267,Hui Min Li,Engineering,Engineering Manager,Melbourne,2025-02-03,195750,5,true,Active
+E0268,Noah Thompson,Engineering,Software Engineer,Sydney,2024-05-15,149750,4,true,Active
+E0269,Daniel Patel,Marketing,Marketing Coordinator,Brisbane,2026-03-16,73250,3,false,Active
+E0270,Oscar Clarke,Marketing,Content Designer,Perth,2025-10-17,86250,4,true,Active
+E0271,Tom Li,Engineering,Senior Software Engineer,Sydney,2025-08-23,172500,3,true,Active
+E0272,Tane Chen,Customer Support,Support Agent,Sydney,2018-08-06,64250,5,false,Active
+E0273,Aroha Rossi,Customer Support,Support Agent,Sydney,2026-11-23,69000,,true,Active
+E0274,Noah Williams,Engineering,Senior Software Engineer,Sydney,2026-02-07,191250,4,true,Active
+E0275,Ethan Clarke,Engineering,QA Analyst,Sydney,2022-08-22,100500,4,true,Active
+E0276,Grace Young,Customer Support,Support Agent,Melbourne,2025-10-01,66250,3,true,Active
+E0277,Ruby Wilson,Engineering,Software Engineer,Perth,2026-02-15,114000,3,true,Active
+E0278,Sofia Nguyen,Engineering,Senior Software Engineer,Auckland,2023-09-13,156000,5,false,Active
+E0279,Daniel Rossi,Customer Support,Support Agent,Singapore,2021-09-02,57250,3,false,Active
+E0280,Chloe Martin,Sales,Account Executive,Sydney,2022-04-12,111500,4,false,Active
+E0281,Isla Wilson,Sales,Account Executive,Sydney,2025-09-07,119000,3,false,Active
+E0282,Ava Ngata,Operations,Operations Coordinator,Brisbane,2020-04-17,70750,2,false,Left
+E0283,Aroha Tan,Customer Support,Support Agent,Melbourne,2022-04-21,57000,4,true,Active
+E0284,Henry Tan,Operations,Operations Coordinator,Sydney,2025-05-06,61500,3,false,Active
+E0285,Isla Campbell,Finance,Accountant,Sydney,2020-11-08,80250,4,false,Active
+E0286,Ruby Martin,Engineering,Software Engineer,Singapore,2023-10-08,118500,3,false,Active
+E0287,Daniel Lee,Sales,Account Executive,Perth,2025-08-17,95500,4,false,Active
+E0288,Tom Martin,Customer Support,Support Agent,Brisbane,2023-03-15,65000,,true,Active
+E0289,Isla Clarke,Marketing,Marketing Coordinator,Perth,2019-09-12,64750,3,false,Active
+E0290,Zara Martin,Marketing,Marketing Manager,Sydney,2020-05-26,131500,4,false,Active
+E0291,Hamish Chen,Customer Support,Support Agent,Melbourne,2023-11-11,71750,5,true,Active
+E0292,Ruby Singh,Sales,Account Executive,Melbourne,2025-06-14,95750,5,false,Active
+E0293,Ethan Thompson,Customer Support,Support Agent,Perth,2025-06-21,60500,5,false,Active
+E0294,Daniel Kumar,Customer Support,Support Agent,Sydney,2025-01-04,66000,5,false,Active
+E0295,Tane Wright,Marketing,Marketing Coordinator,Auckland,2024-08-30,73000,,true,Active
+E0296,Ruby Singh,Sales,Sales Manager,Sydney,2026-07-26,131250,,false,Active
+E0297,Leo Kumar,Engineering,Software Engineer,Sydney,2025-05-08,141250,4,true,Left
+E0298,Amelia Martin,Marketing,Marketing Manager,Sydney,2020-03-18,130750,3,false,Active
+E0299,Fatima Ngata,Sales,Account Executive,Melbourne,2026-03-03,118000,3,false,Left
+E0300,Olivia Wilson,Engineering,Software Engineer,Auckland,2019-12-03,114500,4,true,Active
+E0301,Lucas Tan,Sales,Sales Representative,Melbourne,2022-10-23,75500,5,true,Active
+E0302,Henry Young,Marketing,Content Designer,Melbourne,2018-11-26,78250,4,true,On Leave
+E0303,Isla Clarke,Engineering,Software Engineer,Melbourne,2026-08-23,116250,,true,Active
+E0304,Mei Thompson,Customer Support,Support Agent,Auckland,2026-11-14,57250,,true,Active
+E0305,Jack Smith,People,Recruiter,Sydney,2025-02-27,72000,5,true,Active
+E0306,Noah Wright,Marketing,Marketing Manager,Melbourne,2021-07-16,133000,4,false,Left
+E0307,Arjun Walker,Finance,Financial Analyst,Singapore,2022-09-08,119750,4,false,Active
+E0308,Ava Tan,Operations,Operations Coordinator,Brisbane,2021-04-10,72000,5,false,Active
+E0309,Chloe Tan,Engineering,Senior Software Engineer,Melbourne,2018-10-31,193750,4,true,Active
+E0310,Mei Martin,People,People Partner,Brisbane,2025-04-05,92000,3,false,Active
+E0311,Ethan Li,Sales,Account Executive,Brisbane,2022-08-22,110500,2,false,Active
+E0312,Daniel Ngata,Operations,Operations Manager,Melbourne,2021-06-29,135500,4,false,Active
+E0313,Oscar Singh,Marketing,Marketing Coordinator,Brisbane,2020-12-08,66750,4,false,Active
+E0314,Chloe Thompson,Finance,Financial Analyst,Auckland,2026-01-26,122250,2,false,Active
+E0315,Priya Li,Engineering,Software Engineer,Sydney,2025-08-24,130250,3,true,Active
+E0316,Olivia Li,Customer Support,Support Agent,Sydney,2020-08-17,70500,4,true,Active
+E0317,Zara Chen,Sales,Sales Representative,Sydney,2018-07-13,70500,3,false,On Leave
+E0318,Wei Williams,Engineering,Software Engineer,Sydney,2023-01-01,132000,5,true,Active
+E0319,Aroha Kelly,Operations,Operations Manager,Singapore,2022-06-29,132500,4,false,Active
+E0320,Daniel Tan,Sales,Account Executive,Brisbane,2026-06-09,94000,4,false,Active
+E0321,Fatima Wright,Marketing,Marketing Coordinator,Perth,2023-09-07,62750,2,false,Left
+E0322,Jack Williams,Marketing,Marketing Coordinator,Melbourne,2026-11-18,77500,,true,Active
+E0323,Tom Li,Engineering,Software Engineer,Sydney,2020-11-21,126000,4,false,Active
+E0324,Amelia O'Brien,Engineering,Software Engineer,Sydney,2025-09-27,134000,2,false,Active
+E0325,Zara Wilson,Sales,Sales Representative,Singapore,2024-11-17,66500,5,true,Active
+E0326,Ava Clarke,Sales,Sales Representative,Sydney,2026-11-04,75000,,false,Active
+E0327,Leo Kelly,Engineering,Software Engineer,Sydney,2026-03-10,129250,4,false,Active
+E0328,Priya Li,Engineering,Software Engineer,Melbourne,2023-10-07,142250,3,false,Active
+E0329,Olivia Robinson,Sales,Account Executive,Sydney,2024-09-09,126000,4,true,Active
+E0330,Ethan Harris,Sales,Sales Representative,Melbourne,2020-12-25,88250,3,false,Active
+E0331,Amelia Campbell,Sales,Account Executive,Melbourne,2019-01-29,90750,5,false,Active
+E0332,Mia Robinson,Sales,Account Executive,Auckland,2024-10-07,99250,4,false,Active
+E0333,Henry Li,Sales,Sales Representative,Auckland,2019-09-03,87500,5,false,Active
+E0334,Leo O'Brien,Engineering,Senior Software Engineer,Sydney,2018-12-19,187250,4,false,Active
+E0335,Tane Li,Sales,Sales Representative,Singapore,2023-11-09,77500,5,false,Active
+E0336,Isla Ngata,Engineering,Senior Software Engineer,Sydney,2024-11-26,171250,4,true,Active
+E0337,Mei Clarke,Engineering,Engineering Manager,Sydney,2026-11-21,216250,,true,Active
+E0338,Daniel Kelly,Sales,Sales Manager,Brisbane,2019-09-10,164500,4,true,Active
+E0339,Leo Nguyen,Marketing,Content Designer,Brisbane,2026-04-22,78000,5,false,Left
+E0340,Henry Martin,Customer Support,Support Agent,Perth,2022-02-16,60500,2,false,Active
+E0341,Jack Campbell,Marketing,Marketing Coordinator,Melbourne,2025-04-07,63000,2,false,Active
+E0342,Oscar Ngata,Customer Support,Support Agent,Brisbane,2024-01-27,60000,3,false,Active
+E0343,Ava Brown,Engineering,Senior Software Engineer,Sydney,2025-11-13,165250,2,true,Active
+E0344,Mei Chen,Engineering,Software Engineer,Melbourne,2020-07-07,117500,3,false,Left
+E0345,Liam Smith,Operations,Operations Manager,Sydney,2023-10-02,108250,3,false,Active
+E0346,Ava Smith,Marketing,Marketing Coordinator,Melbourne,2025-04-15,81750,4,true,On Leave
+E0347,Tane Clarke,Engineering,Senior Software Engineer,Perth,2021-03-23,153750,4,true,Active
+E0348,Leo Martin,Engineering,Software Engineer,Sydney,2025-06-10,134500,4,true,Active
+E0349,Isla Ngata,Operations,Operations Manager,Melbourne,2018-10-22,115500,3,false,Active
+E0350,Olivia Rossi,Engineering,Software Engineer,Auckland,2022-02-10,107250,3,false,On Leave
+E0351,Daniel Thompson,Marketing,Content Designer,Perth,2020-11-17,77750,4,false,Active
+E0352,Ava Tan,Finance,Accountant,Singapore,2025-06-08,79500,4,false,Active
+E0353,Daniel Clarke,Customer Support,Support Agent,Sydney,2025-10-16,72000,4,false,Active
+E0354,Henry Patel,Marketing,Content Designer,Brisbane,2025-04-17,92750,3,false,On Leave
+E0355,Tane Wright,Marketing,Content Designer,Brisbane,2022-08-17,85750,4,false,Active
+E0356,Hui Min Lee,Customer Support,Support Team Lead,Perth,2022-03-09,78000,3,false,Left
+E0357,Isla Martin,Finance,Accountant,Melbourne,2022-10-13,80500,3,false,Active
+E0358,Priya Lee,Engineering,Software Engineer,Brisbane,2021-07-29,120250,2,false,Active
+E0359,Oscar Taylor,Finance,Accountant,Sydney,2021-07-30,104000,4,false,Active
+E0360,Mia Taylor,Sales,Sales Manager,Melbourne,2023-07-16,130500,1,true,Left
+E0361,Liam Robinson,Sales,Account Executive,Perth,2021-05-21,122750,4,true,Active
+E0362,Ava Kelly,Engineering,Software Engineer,Melbourne,2023-08-06,147250,4,false,Left
+E0363,Sofia Smith,Finance,Accountant,Sydney,2024-08-16,104500,5,true,Active
+E0364,Priya Nguyen,Sales,Sales Representative,Singapore,2020-05-21,80250,3,false,On Leave
+E0365,Chloe Taylor,Engineering,Senior Software Engineer,Perth,2024-01-24,191000,5,false,Active
+E0366,Amelia Rossi,Marketing,Marketing Coordinator,Singapore,2023-11-08,74000,3,false,Active
+E0367,Noah Rossi,Operations,Operations Coordinator,Melbourne,2025-11-05,64250,3,false,Active
+E0368,Zara Kelly,Sales,Sales Representative,Singapore,2024-10-24,89750,5,false,Active
+E0369,Priya Walker,Sales,Sales Manager,Sydney,2020-11-11,146500,3,false,Active
+E0370,Mei Lee,Sales,Sales Representative,Brisbane,2026-06-11,89750,5,true,Active
+E0371,Amelia Chen,Customer Support,Support Agent,Melbourne,2025-12-10,67500,4,true,Active
+E0372,Zara Kelly,Engineering,Senior Software Engineer,Melbourne,2018-12-16,173000,3,true,Active
+E0373,Tane Tan,Customer Support,Support Team Lead,Sydney,2024-10-15,87750,3,true,Active
+E0374,Tane Ngata,Marketing,Marketing Coordinator,Auckland,2022-09-22,74750,3,false,Active
+E0375,Lucas Kelly,Engineering,QA Analyst,Sydney,2023-09-24,100750,4,false,Active
+E0376,Mia Young,Engineering,Senior Software Engineer,Perth,2021-03-29,193250,4,false,Active
+E0377,Fatima Nguyen,Customer Support,Support Team Lead,Perth,2023-06-29,90000,5,true,Active
+E0378,Ethan Campbell,Marketing,Content Designer,Auckland,2021-08-11,83500,4,false,Active
+E0379,Olivia Tan,Sales,Account Executive,Melbourne,2026-03-16,97750,4,false,Active
+E0380,Priya Young,Customer Support,Support Agent,Melbourne,2021-08-11,56000,2,false,Active
+E0381,Zara Singh,Engineering,Senior Software Engineer,Sydney,2022-03-10,163250,3,false,Active
+E0382,Ava Lee,Marketing,Marketing Coordinator,Melbourne,2020-08-11,82000,3,true,Active
+E0383,Fatima Nguyen,Sales,Sales Manager,Auckland,2022-10-07,164000,3,false,Active
+E0384,Sofia Campbell,Sales,Sales Representative,Melbourne,2023-02-16,75750,4,true,Active
+E0385,Aroha Patel,Marketing,Marketing Coordinator,Perth,2026-04-06,68250,,false,Active
+E0386,Olivia Ngata,Marketing,Content Designer,Perth,2021-10-20,98000,1,false,Active
+E0387,Hamish Thompson,Finance,Accountant,Brisbane,2025-04-08,96000,4,false,Active
+E0388,Tane Tan,Engineering,Software Engineer,Melbourne,2022-04-27,111500,3,false,Active
+E0389,Grace Kumar,Operations,Operations Coordinator,Auckland,2019-07-23,64000,4,false,Active
+E0390,Mia Tan,Sales,Sales Representative,Sydney,2024-08-21,81500,3,false,Active
+E0391,Mia Ngata,Finance,Financial Analyst,Brisbane,2020-03-07,119250,,true,Active
+E0392,Zara Robinson,People,People Partner,Auckland,2025-06-29,107250,3,false,On Leave
+E0393,Fatima Thompson,Sales,Account Executive,Melbourne,2020-12-12,96500,2,false,Left
+E0394,Tom Harris,Sales,Account Executive,Perth,2026-05-30,126250,4,true,Active
+E0395,Ruby Kumar,Sales,Account Executive,Brisbane,2025-01-14,120000,4,true,Active
+E0396,Olivia Walker,Sales,Account Executive,Brisbane,2025-08-16,104250,4,false,Active
+E0397,Noah Walker,Engineering,Engineering Manager,Sydney,2025-08-22,199000,4,true,Active
+E0398,Wei O'Brien,Customer Support,Support Agent,Singapore,2018-12-16,58000,3,false,Active
+E0399,Tom Smith,Sales,Sales Representative,Sydney,2025-07-15,65750,4,false,Active
+E0400,Noah Li,Customer Support,Support Agent,Melbourne,2025-08-15,64250,3,false,Active
+E0401,Mia Brown,Engineering,Software Engineer,Perth,2023-07-17,118250,4,false,Active
+E0402,Henry Brown,Engineering,Senior Software Engineer,Sydney,2024-10-14,167500,3,false,Active
+E0403,Amelia Nguyen,Customer Support,Support Team Lead,Sydney,2025-05-31,97000,,true,Active
+E0404,Aroha Ngata,People,Recruiter,Perth,2024-01-18,72500,5,false,Active
+E0405,Fatima Nguyen,Engineering,Senior Software Engineer,Sydney,2025-12-14,168750,3,false,Active
+E0406,Priya Taylor,Sales,Sales Representative,Singapore,2022-01-20,85750,4,false,Active
+E0407,Olivia Lee,Marketing,Content Designer,Melbourne,2022-01-25,85750,3,false,Left
+E0408,Tane Williams,Sales,Account Executive,Melbourne,2025-06-15,96500,2,false,Active
+E0409,Mia Clarke,Sales,Sales Representative,Sydney,2020-01-16,86000,4,false,Active
+E0410,Amelia Wright,Operations,Operations Coordinator,Sydney,2026-09-16,69000,,false,On Leave
+E0411,Ethan Harris,Marketing,Marketing Coordinator,Brisbane,2020-01-01,67250,4,false,Active
+E0412,Mia Wright,Engineering,Software Engineer,Sydney,2018-09-22,146750,4,false,Active
+E0413,Amelia Robinson,Customer Support,Support Agent,Sydney,2021-11-15,66500,2,false,Active
+E0414,Priya Taylor,Customer Support,Support Agent,Auckland,2026-02-19,63000,3,false,Active
+E0415,Grace Martin,Sales,Account Executive,Auckland,2019-09-18,91750,3,false,Active
+E0416,Daniel Patel,Engineering,Software Engineer,Sydney,2022-02-24,110500,3,false,Active
+E0417,Noah Walker,Customer Support,Support Agent,Sydney,2020-04-16,57750,4,true,Active
+E0418,Oscar Robinson,Engineering,QA Analyst,Perth,2020-02-20,94250,3,false,Active
+E0419,Jack Kelly,Engineering,Senior Software Engineer,Perth,2026-02-06,151750,3,true,Active
+E0420,Daniel Smith,Sales,Sales Representative,Sydney,2024-07-13,86000,3,false,Active
+E0421,Wei Williams,Sales,Sales Representative,Melbourne,2019-11-25,80500,3,true,Active
+E0422,Wei Singh,Sales,Sales Representative,Singapore,2019-05-11,82750,2,false,Active
+E0423,Tom Walker,Engineering,Senior Software Engineer,Sydney,2026-11-29,177500,,true,Active
+E0424,Ava Harris,Engineering,QA Analyst,Singapore,2021-01-05,104500,4,true,Active
+E0425,Amelia Brown,Customer Support,Support Agent,Perth,2021-08-30,70000,3,true,Active
+E0426,Kai Nguyen,Customer Support,Support Agent,Melbourne,2018-08-31,62250,4,false,Active
+E0427,Noah Thompson,Sales,Sales Representative,Brisbane,2026-03-12,85750,3,true,Active
+E0428,Priya Wilson,Operations,Operations Coordinator,Auckland,2021-01-21,69500,4,false,Left
+E0429,Henry Williams,Sales,Account Executive,Melbourne,2018-06-02,122500,5,false,Active
+E0430,Leo Rossi,Engineering,QA Analyst,Melbourne,2020-10-23,97000,5,false,Active
+E0431,Aroha Taylor,Engineering,Software Engineer,Sydney,2025-01-02,105000,3,false,Active
+E0432,Hamish Brown,Sales,Sales Representative,Sydney,2022-08-01,78250,3,true,Active
+E0433,Jack Williams,Customer Support,Support Team Lead,Brisbane,2019-03-14,92250,4,true,Active
+E0434,Sofia Lee,Engineering,Software Engineer,Sydney,2025-04-01,132750,5,true,Active
+E0435,Daniel Wilson,Engineering,Software Engineer,Melbourne,2026-09-15,138750,,true,Active
+E0436,Wei Li,Customer Support,Support Agent,Melbourne,2024-02-10,66750,5,false,Active
+E0437,Sofia Chen,Engineering,QA Analyst,Brisbane,2024-01-07,103000,3,true,Active
+E0438,Lucas Martin,Engineering,Senior Software Engineer,Perth,2024-05-29,150500,3,true,Active
+E0439,Henry Lee,People,Recruiter,Sydney,2023-03-21,76500,4,false,Active
+E0440,Wei O'Brien,Marketing,Marketing Coordinator,Melbourne,2024-12-31,69000,4,false,Active
+E0441,Wei Young,Sales,Account Executive,Melbourne,2024-05-07,111250,4,false,Active
+E0442,Lucas O'Brien,Sales,Sales Representative,Sydney,2023-05-07,76750,,true,Active
+E0443,Zara O'Brien,Engineering,Senior Software Engineer,Sydney,2020-12-05,169250,4,true,Active
+E0444,Fatima Smith,Sales,Account Executive,Brisbane,2025-05-26,116250,4,false,Active
+E0445,Henry Taylor,Engineering,Software Engineer,Sydney,2024-11-30,120000,,true,Active
+E0446,Mei Thompson,Operations,Operations Manager,Melbourne,2020-05-07,131500,4,false,Active
+E0447,Noah Tan,Operations,Operations Coordinator,Singapore,2021-07-10,64000,4,false,Active
+E0448,Noah O'Brien,Sales,Sales Representative,Sydney,2026-06-19,87000,3,false,Active
+E0449,Isla Patel,Sales,Sales Representative,Perth,2023-04-10,79250,4,false,Active
+E0450,Mia Young,Engineering,Senior Software Engineer,Sydney,2023-12-23,190500,3,false,Active
+E0451,Olivia Singh,Customer Support,Support Agent,Melbourne,2019-03-15,61750,4,false,Active
+E0452,Ava Wilson,Operations,Operations Coordinator,Sydney,2021-12-08,67000,3,false,Active
+E0453,Mei Ngata,Marketing,Content Designer,Melbourne,2025-08-28,99750,4,true,Active
+E0454,Priya Smith,Sales,Sales Representative,Sydney,2026-06-25,68750,4,false,Active
+E0455,Lucas Williams,Marketing,Marketing Coordinator,Brisbane,2021-12-07,75750,3,true,Active
+E0456,Aroha Tan,Engineering,Software Engineer,Melbourne,2023-04-23,133500,4,false,Active
+E0457,Isla Nguyen,Engineering,Senior Software Engineer,Auckland,2019-08-17,185500,2,true,Active
+E0458,Arjun Clarke,Engineering,Software Engineer,Sydney,2025-04-16,130000,4,false,Active
+E0459,Sofia Williams,Engineering,QA Analyst,Melbourne,2024-09-26,116000,4,false,Active
+E0460,Liam Singh,Engineering,Senior Software Engineer,Melbourne,2022-11-26,185250,2,true,Active
+E0461,Ethan Rossi,Operations,Operations Manager,Sydney,2023-04-11,134750,3,false,Active
+E0462,Mei Martin,Marketing,Marketing Manager,Auckland,2023-06-02,116750,3,false,Left
+E0463,Kai Martin,Engineering,QA Analyst,Brisbane,2022-01-10,111000,3,false,Active
+E0464,Fatima Nguyen,Customer Support,Support Agent,Singapore,2025-05-18,65250,3,true,On Leave
+E0465,Leo Brown,Operations,Operations Coordinator,Singapore,2024-05-12,60250,5,false,Active
+E0466,Tane Nguyen,Operations,Operations Manager,Singapore,2021-04-28,115750,4,false,Active
+E0467,Hamish Tan,Customer Support,Support Agent,Melbourne,2025-11-20,56750,3,false,Active
+E0468,Kai Li,Finance,Accountant,Melbourne,2026-07-10,79500,,false,Active
+E0469,Kai Patel,People,Recruiter,Perth,2023-04-04,81500,3,true,Active
+E0470,Amelia Kumar,Engineering,Senior Software Engineer,Perth,2021-02-27,162500,5,false,Active
+E0471,Zara Kumar,Sales,Sales Representative,Melbourne,2024-07-06,76000,4,false,Active
+E0472,Mei Williams,Customer Support,Support Agent,Melbourne,2024-02-22,68250,1,false,Active
+E0473,Daniel Brown,Engineering,Senior Software Engineer,Brisbane,2026-06-16,186250,2,false,Active
+E0474,Hui Min Clarke,Marketing,Marketing Coordinator,Perth,2019-09-07,73250,2,false,Active
+E0475,Kai Lee,Engineering,Software Engineer,Sydney,2026-07-19,145750,,false,Left
+E0476,Jack Kumar,Engineering,Software Engineer,Melbourne,2022-02-03,137000,1,false,Active
+E0477,Olivia Wright,Sales,Account Executive,Melbourne,2026-04-12,97000,5,false,Left
+E0478,Fatima Tan,Engineering,Software Engineer,Singapore,2023-07-04,137500,3,true,Active
+E0479,Sofia Chen,Engineering,Software Engineer,Brisbane,2018-10-10,119750,3,true,Active
+E0480,Kai Rossi,Engineering,Software Engineer,Sydney,2022-03-11,121250,3,false,Active
+E0481,Kai Ngata,Engineering,QA Analyst,Sydney,2026-10-06,104750,,false,Active
+E0482,Olivia Harris,Engineering,QA Analyst,Auckland,2026-06-10,117750,2,false,Active
+E0483,Grace Lee,Engineering,Software Engineer,Perth,2024-07-06,120500,5,true,Active
+E0484,Priya Williams,Sales,Sales Representative,Sydney,2021-12-04,83750,3,false,Active
+E0485,Wei Kumar,Sales,Sales Representative,Singapore,2026-09-29,80000,,false,Active
+E0486,Chloe Williams,Sales,Sales Representative,Melbourne,2021-03-19,76250,4,false,Active
+E0487,Hamish Smith,Finance,Accountant,Sydney,2023-03-21,103000,4,false,Active
+E0488,Hamish Wright,Operations,Operations Coordinator,Brisbane,2022-12-16,60000,5,false,Active
+E0489,Grace Rossi,Finance,Financial Analyst,Singapore,2024-02-28,120750,4,false,Active
+E0490,Priya Kumar,Operations,Operations Manager,Sydney,2024-05-08,138250,5,false,Active
+E0491,Chloe Campbell,Operations,Operations Coordinator,Brisbane,2023-04-23,68250,1,false,Active
+E0492,Leo Kumar,Finance,Accountant,Sydney,2018-05-28,100000,3,true,Active
+E0493,Arjun Chen,Marketing,Marketing Coordinator,Sydney,2021-12-08,65250,5,false,Left
+E0494,Kai Kumar,Engineering,Engineering Manager,Auckland,2022-12-20,209500,3,false,Active
+E0495,Jack Brown,Engineering,Software Engineer,Sydney,2021-11-07,125750,4,false,Active
+E0496,Mia Thompson,Engineering,Software Engineer,Sydney,2024-04-19,132750,3,true,Active
+E0497,Jack Taylor,Sales,Sales Representative,Auckland,2024-10-03,76000,4,false,Active
+E0498,Fatima Young,Customer Support,Support Team Lead,Sydney,2025-07-06,92000,5,false,Active
+E0499,Hamish Clarke,Sales,Sales Manager,Sydney,2026-01-06,141000,4,true,Active
+E0500,Daniel Rossi,Sales,Sales Manager,Melbourne,2024-12-15,142000,4,false,Active

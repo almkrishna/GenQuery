@@ -1,0 +1,31 @@
+# secrets: the API key lives in .env; only the blank template is shared
+.env
+.env.*
+!.env.example
+
+# local data (uploads, databases, chat history)
+data/
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# frontend
+frontend/node_modules/
+frontend/.vite/
+*.tsbuildinfo
+# frontend/dist is committed on purpose: it is the built interface the app
+# serves, so a fresh copy runs with Python alone (no Node.js needed).
+
+# kept on this computer only: the share zip and the PDF guide
+release/
+docs/
+
+# editor and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

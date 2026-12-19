@@ -1,0 +1,8 @@
+# Line endings stay correct on every computer, whatever its Git settings.
+* text=auto
+*.bat text eol=crlf
+*.sh text eol=lf
+
+# Built and binary files are stored exactly as they are.
+frontend/dist/** -text
+*.woff2 binary

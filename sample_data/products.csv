@@ -1,0 +1,31 @@
+product_id,product_name,category,brand,unit_cost,list_price
+P001,Ultrabook 13,Laptops,Vertex,780,1299
+P002,Ultrabook 15,Laptops,Northwind,910,1549
+P003,Workstation 16,Laptops,Vertex,1450,2399
+P004,Student Laptop 14,Laptops,Vertex,420,699
+P005,Gaming Laptop 17,Laptops,Northwind,1380,2199
+P006,24in Full HD Monitor,Monitors,Vertex,110,199
+P007,27in QHD Monitor,Monitors,Lumina,210,379
+P008,32in 4K Monitor,Monitors,Vertex,380,649
+P009,34in Ultrawide Monitor,Monitors,Lumina,460,799
+P010,Wireless Earbuds,Audio,Lumina,38,89
+P011,Noise Cancelling Headphones,Audio,Sonora,140,299
+P012,Bluetooth Speaker,Audio,Lumina,45,99
+P013,USB Microphone,Audio,Sonora,60,139
+P014,Soundbar,Audio,Lumina,120,249
+P015,Mechanical Keyboard,Accessories,Northwind,55,129
+P016,Wireless Mouse,Accessories,Kettle & Co,18,49
+P017,USB-C Dock,Accessories,Northwind,85,179
+P018,Laptop Stand,Accessories,Kettle & Co,22,59
+P019,Webcam 1080p,Accessories,Kettle & Co,40,99
+P020,Laptop Sleeve,Accessories,Northwind,12,35
+P021,USB-C Cable 2m,Accessories,Northwind,4,15
+P022,Smart Bulb 4-Pack,Smart Home,Lumina,24,59
+P023,Smart Plug,Smart Home,Kettle & Co,9,25
+P024,Video Doorbell,Smart Home,Kettle & Co,95,199
+P025,Robot Vacuum,Smart Home,Lumina,260,499
+P026,Smart Thermostat,Smart Home,Lumina,130,259
+P027,Tablet 10in,Tablets,Vertex,230,399
+P028,Tablet 12in Pro,Tablets,Vertex,520,899
+P029,E-Reader,Tablets,Northwind,85,159
+P030,Drawing Tablet,Tablets,Vertex,150,289
