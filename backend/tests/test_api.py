@@ -178,7 +178,7 @@ def test_delete_and_sync(client, tmp_path):
     assert client.delete("/api/datasets/file", params={"filename": "orders.csv"}).status_code == 404
 
     # A file dropped into the folder by hand appears after Sync; one removed by hand disappears.
-    uploads = tmp_path / "data" / "uploads"
+    uploads = tmp_path / "data" / "uploads" / "ana"
     (uploads / "regions.csv").write_text("region,manager\nNorth,Ana\nSouth,Raj\n", encoding="utf-8")
     (uploads / "products.csv").unlink()
     report = client.post("/api/datasets/sync").json()
@@ -192,3 +192,66 @@ def test_sample_data_button(client):
     report = client.post("/api/datasets/samples").json()
     assert sorted(report["loaded"]) == ["customers.csv", "orders.csv", "products.csv"]
     assert len(report["datasets"]) == 3
+
+
+def test_pinned_answers_refresh_with_the_current_data(client, llm, tmp_path):
+    folder = tmp_path / "data" / "uploads" / "ana"
+    (folder / "sales.csv").write_text("region,amount\nNorth,10\nSouth,20\n", encoding="utf-8")
+    client.post("/api/datasets/sync")
+    llm.queue('SELECT "region", SUM("amount") AS total FROM "sales" GROUP BY 1', chart=("bar", "region", ["total"]))
+    message = ask(client, "Sales by region?")[-1]["message"]
+    assert message["pinned_at"] is None and client.get("/api/pinned").json() == []
+
+    assert client.put(f"/api/messages/{message['id']}/pin", json={"pinned": True}).json()["pinned_at"]
+    (pinned,) = client.get("/api/pinned").json()
+    assert pinned["question"] == "Sales by region?" and pinned["conversation_id"] == message["conversation_id"]
+
+    # The same data again: the written answer still holds.
+    calls = len(llm.calls)
+    same = client.post(f"/api/messages/{message['id']}/refresh").json()
+    assert same["refreshed_at"] and same["summary_outdated"] is False
+
+    # New data: the rows follow, and the text is kept but marked as written for the earlier rows.
+    (folder / "sales.csv").write_text("region,amount\nNorth,10\nSouth,20\nWest,99\n", encoding="utf-8")
+    client.post("/api/datasets/sync")
+    calls = len(llm.calls)
+    report = client.post("/api/pinned/refresh").json()
+    assert report["errors"] == [] and report["pinned"][0]["refreshed_at"]
+    fresh = client.get(f"/api/conversations/{message['conversation_id']}").json()["messages"][0]
+    assert sorted(row[0] for row in fresh["rows"]) == ["North", "South", "West"]
+    assert fresh["summary"] == "Here is the answer." and fresh["summary_outdated"] is True
+    assert fresh["edited"] is False and fresh["chart"]["type"] == "bar"
+    assert len(llm.calls) == calls  # refreshing never asks the AI
+
+    # A pinned answer whose table is gone keeps its last result and says why.
+    client.delete("/api/datasets/file", params={"filename": "sales.csv"})
+    report = client.post("/api/pinned/refresh").json()
+    assert report["errors"][0]["question"] == "Sales by region?" and "Unknown table" in report["errors"][0]["error"]
+    assert client.get(f"/api/conversations/{message['conversation_id']}").json()["messages"][0]["row_count"] == 3
+
+    client.put(f"/api/messages/{message['id']}/pin", json={"pinned": False})
+    assert client.get("/api/pinned").json() == []
+
+
+def test_chats_can_be_searched_and_renamed(client, llm):
+    upload_samples(client, ["orders.csv"])
+    llm.queue('SELECT COUNT(*) AS n FROM "orders"')
+    first = ask(client, "How many orders are there?")[-1]["conversation"]
+    llm.queue('SELECT "channel", COUNT(*) AS n FROM "orders" GROUP BY 1')
+    ask(client, "Split that by channel, 100% of them", first["id"])
+    llm.queue('SELECT MAX("quantity") AS most FROM "orders"')
+    second = ask(client, "Biggest quantity?")[-1]["conversation"]
+
+    def found(words):
+        return [chat["id"] for chat in client.get("/api/conversations", params={"search": words}).json()]
+
+    assert found("") == [second["id"], first["id"]]
+    assert found("  BIGGEST ") == [second["id"]]
+    assert found("split that") == [first["id"]]  # a later question, not the title
+    assert found("100%") == [first["id"]] and found("%") == [first["id"]]  # taken literally, not as a wildcard
+    assert found("nothing like this") == []
+
+    renamed = client.patch(f"/api/conversations/{first['id']}", json={"title": "  Order   counts "}).json()
+    assert renamed["title"] == "Order counts" and found("order counts") == [first["id"]]
+    assert client.patch(f"/api/conversations/{first['id']}", json={"title": "  "}).status_code == 400
+    assert client.patch("/api/conversations/999", json={"title": "x"}).status_code == 404

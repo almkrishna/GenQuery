@@ -1,6 +1,6 @@
 # GenQuery
 
-Ask questions about your data files in plain language. GenQuery writes the SQL, runs it on your own machine, and shows the answer, a chart, the full table and the query behind it.
+Ask questions about your data files in plain language. GenQuery writes the SQL, runs it on your own machine, and shows the answer, a chart, the full table and the query behind it. Everyone who uses it signs in to their own files and chats.
 
 ## Install
 
@@ -30,7 +30,7 @@ Keep the terminal window open while you use the app. Close it, or press Ctrl+C, 
 
 ### 3. Add your AI key
 
-Answers need a Gemini API key. Files can be added and explored without one.
+Answers need a Gemini API key. Files can be added and explored without one, on the **Data** and **Explore** pages.
 
 1. Create a free key at [aistudio.google.com/apikey](https://aistudio.google.com/apikey).
 2. Open the `.env` file in the GenQuery folder with a text editor.
@@ -41,7 +41,7 @@ Keep `.env` private. It is never uploaded to GitHub or packed into a zip. Use yo
 
 ### 4. Check that it works
 
-In the app, press **Use the sample data**, then ask "Which product categories earned the most revenue?" You should get a written answer, a chart and a table.
+Press **Get started** and create your account. Then press **Use the sample data** and ask "Which product categories earned the most revenue?" You should get a written answer, a chart and a table.
 
 ### Update to a newer version
 
@@ -50,6 +50,8 @@ git pull
 ```
 
 Then start it again. If the list of packages changed, the start file installs the new ones. Your `.env`, your files and your chats are kept.
+
+Coming from a version without accounts: the first account you create takes over the files and chats that are already there.
 
 ### Install by hand
 
@@ -75,23 +77,46 @@ cp .env.example .env
 
 ## Use it
 
-1. **Add files.** Drop CSV, TSV, Excel (`.xlsx`) or Parquet files into the Files panel, or press **Use the sample data** to load three small retail tables. Each file becomes a table; each sheet of a workbook becomes its own table.
-2. **Ask.** Type a question such as "Which product categories earned the most revenue?" Follow-up questions keep the context of the chat.
-3. **Read the answer.** Each answer has a written summary and three tabs:
+1. **Add files** on the **Data** page. Drop CSV, TSV, Excel (`.xlsx`) or Parquet files there, or press **Use the sample data** to load three small retail tables. Each file becomes a table; each sheet of a workbook becomes its own table.
+2. **Look around** on the **Explore** page: rows, empty cells, duplicates, a small chart of every column and the first rows. The ready-made questions open in the chat with one click.
+3. **Ask.** Type a question such as "Which product categories earned the most revenue?" Follow-up questions keep the context of the chat.
+4. **Read the answer.** Each answer has a written summary and three tabs:
    - **Chart**: switch between the chart types that fit the result.
    - **Table**: sortable, with every row the query returned (up to the limit in the settings).
    - **SQL**: the query that ran. Edit it and press **Run** (or Ctrl+Enter) to run your version without another AI call.
-4. **Export.** **Export CSV** downloads the full result of a query.
+5. **Keep it.** **Pin** puts a good answer on the Pinned list. **Refresh** updates its chart and table with the latest data, without an AI call. The written text stays as it was and is marked when the numbers have moved on. **Export CSV** downloads the full result.
 
-Other things in the Files panel:
+Earlier chats are in the side panel. Search looks through questions and answers, and the pencil renames a chat.
 
-- **Details** shows a table's columns with types, empty cells, distinct counts and example values, plus its first rows.
-- **Delete** (the bin icon) removes a file and its tables.
-- **Sync** re-reads every file in `data/uploads`, picks up files you added to or removed from that folder by hand, and rewrites all metadata, including the AI-written descriptions and starter questions.
+### Your data folder
+
+Each person has a folder, `data/uploads/<username>`. The Data page shows its path and everything in it: size, rows, when it was last read, and whether it is **Ready**, **Loading** or **Could not load**, with the reason.
+
+- Copy a file into the folder, change one or remove one, and the app follows by itself within a few seconds while it is open in the browser.
+- New rows in a file you already have cost no AI call. New files and new columns are described by the AI once.
+- **Delete** (the bin icon) removes the file from the folder, with its tables.
+- **Sync** starts over: it reads every file again and has the AI rewrite all descriptions and starter questions.
+
+## Accounts
+
+The first visit creates the first account. After that, anyone who can open the app can create their own; to stop that, set `auth.allow_signup: false` in `config/settings.yaml`. People do not see each other's files, tables or chats in the app.
+
+Forgot a password? Set a new one on the computer that runs GenQuery, in a terminal in the GenQuery folder:
+
+| System | Command |
+|---|---|
+| Windows | `.\start.bat --reset-password NAME` |
+| macOS / Linux | `bash start.sh --reset-password NAME` |
+
+Good to know:
+
+- Accounts live in the app's own database. Passwords are stored as salted hashes, and there is no outside service involved.
+- The files in `data/` are not encrypted. Whoever can open that folder on the computer can read them.
+- With `app.host: 0.0.0.0` other devices on your network can use the app over plain HTTP. Only do that on a network you trust.
 
 ## Check the answers
 
-`test_data/employees.csv` is a made-up staff list of 500 people, and `test_data/questions.md` lists ten questions about it with the correct answers. Add the CSV in the Files panel, ask the questions, and compare. The numbers should match; the wording will differ.
+`test_data/employees.csv` is a made-up staff list of 500 people, and `test_data/questions.md` lists ten questions about it with the correct answers. Add the CSV on the Data page, ask the questions, and compare. The numbers should match; the wording will differ.
 
 `.venv\Scripts\python scripts/generate_test_data.py` writes both files again.
 
@@ -100,8 +125,10 @@ Other things in the Files panel:
 Queries run locally with DuckDB; your files are not uploaded. The AI model receives:
 
 - table and column names, types, value ranges and a few example values per column;
-- your question and the earlier questions in the same chat;
+- your question, with the last few questions and answers of the same chat (4 by default);
 - the first rows of each result (30 by default), so it can write the answer.
+
+Exploring a table, refreshing an answer and running SQL you edited do not use the AI.
 
 On Gemini's free tier, Google may use this content to improve its products, so use non-sensitive data with a free key.
 
@@ -121,23 +148,28 @@ Useful settings:
 - `llm.summarize_results: false`: skip the written answer and use one AI call per question instead of two.
 - `metadata.ai_descriptions: false`: profile files without any AI call.
 - `query.max_result_rows`: rows shown per answer.
+- `auth.allow_signup: false`: no new accounts once the first one exists.
+- `auth.session_days`: how long people stay signed in.
 
-AI calls per action: one per question to write the SQL, one to write the answer, one more only if the first query fails; one per upload or Sync to describe the tables (several small files share a call).
+AI calls per action: one per question to write the SQL, one to write the answer, one more only if the first query fails; one to describe new files, new columns, or everything on Sync (several small files share a call).
 
 ## Safety of queries
 
-Every query, whether written by the AI or edited by you, is parsed and checked before it runs. Only a single `SELECT` over the tables you added is allowed; statements that change data, read other files or change settings are refused. Queries are cancelled after 30 seconds.
+Every query, whether written by the AI or edited by you, is parsed and checked before it runs. Only a single `SELECT` over the tables you added is allowed; statements that change data, read other files or change settings are refused. As a second lock, DuckDB itself is set so that a person's queries cannot reach files outside their own folder. Queries are cancelled after 30 seconds.
 
 ## Project layout
 
 ```
 backend/app/        the server (FastAPI)
   main.py             API routes and serving of the interface
-  assistant.py        question -> SQL -> result -> answer
-  catalog.py          uploads, deletes, sync and metadata
+  auth.py             accounts, passwords and sign-ins
+  workspace.py        keeps each person's folder, tables and chats apart
+  assistant.py        question -> SQL -> result -> answer; pins and refreshes
+  catalog.py          the data folder: uploads, changes, deletes, sync and metadata
+  explore.py          the column charts of the Explore page
   engine.py           DuckDB: loading files, profiling, running queries
   sqlguard.py         the read-only check for every query
-  storage.py          file list and chat history (SQLAlchemy, SQLite by default)
+  storage.py          accounts, file list and chat history (SQLAlchemy, SQLite by default)
   llm/                the AI provider (Gemini); add others here
 backend/tests/      automated tests
 config/             settings.yaml and prompts.yaml
@@ -145,7 +177,7 @@ frontend/           the interface (React); frontend/dist is the built version
 sample_data/        the sample retail tables
 test_data/          a test file and its answer key
 scripts/            make_zip.py, generate_sample_data.py, generate_test_data.py
-data/               created on first start: your uploads and local databases
+data/               created on first start: uploads/<username> and the local databases
 ```
 
 ## Changing the interface
@@ -199,4 +231,5 @@ The same steps move GenQuery to another folder or another computer of your own. 
 | "The AI model's free quota is used up" | Wait a minute (per-minute limit) or until the next day (daily limit), or set another `llm.model` |
 | "The model ... was not found" | Set `llm.model` in `config/settings.yaml` to a model your key can use |
 | The browser shows nothing at `localhost:8000` | Check the terminal window is still open; if port 8000 is taken, change `app.port` in the settings |
-| A file will not load | The message names the problem. Files must be CSV, TSV, `.xlsx` or Parquet and under the size limit |
+| "Could not load" next to a file | The reason is shown under its name. Files must be CSV, TSV, `.xlsx` or Parquet. Fix the file in the folder and it is read again |
+| "Too many wrong passwords" | Wait 30 seconds. If the password is lost, see [Accounts](#accounts) |

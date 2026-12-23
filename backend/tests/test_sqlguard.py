@@ -14,6 +14,7 @@ TABLES = {"orders", "customers"}
         "SELECT * FROM orders UNION ALL SELECT * FROM orders",
         "SELECT * FROM main.orders",
         "SELECT o.*, d.day FROM orders o, generate_series(1, 3) AS d(day)",
+        'WITH "Top ten" AS (SELECT * FROM orders LIMIT 10) SELECT * FROM "Top ten"',
     ],
 )
 def test_allows_read_only_queries(sql):
@@ -37,6 +38,9 @@ def test_allows_read_only_queries(sql):
         "SELECT * FROM read_csv('secrets.csv')",
         "SELECT * FROM 'secrets.csv'",
         "SELECT * FROM glob('*')",
+        # A WITH name does not reach outside its own query, so DuckDB would read the file instead.
+        'SELECT y.* FROM (WITH "secrets.csv" AS (SELECT 1) SELECT * FROM "secrets.csv") x, "secrets.csv" y',
+        'WITH "secrets.csv" AS (SELECT * FROM "secrets.csv") SELECT * FROM "secrets.csv"',
         "SELECT * FROM query('DROP TABLE orders')",
         "SELECT getenv('PATH')",
         "SELECT * FROM secrets",

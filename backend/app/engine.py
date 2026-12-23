@@ -14,6 +14,7 @@ from datetime import time as clock_time
 from decimal import Decimal
 from pathlib import Path
 from uuid import UUID, uuid4
+from zipfile import BadZipFile
 
 import duckdb
 
@@ -138,10 +139,15 @@ class QueryResult:
 
 
 class QueryEngine:
-    def __init__(self, path: Path | str):
-        if str(path) != ":memory:":
-            Path(path).parent.mkdir(parents=True, exist_ok=True)
+    """One person's tables. SQL run here can read files from their folder and nowhere else."""
+
+    def __init__(self, path: Path, folder: Path):
+        path.parent.mkdir(parents=True, exist_ok=True)
         self._con = duckdb.connect(str(path))
+        # DuckDB enforces this itself, so it holds even for a query that slips past sqlguard.
+        self._con.execute(f"SET allowed_directories = [{_literal(str(folder))}]")
+        self._con.execute("SET enable_external_access = false")
+        self._con.execute("SET lock_configuration = true")
         self._cursor_lock = threading.Lock()
         self._write_lock = threading.Lock()
 
@@ -208,17 +214,24 @@ class QueryEngine:
             raise LoadError(_error_text(error)) from error
 
     def _load_delimited(self, cur, path: Path, name: str) -> None:
-        source = _literal(str(path))
-        # First try the fast sniffer, then let it read the whole file to settle column types.
-        for options in ("", ", sample_size=-1"):
-            try:
-                cur.execute(
-                    f"CREATE OR REPLACE TABLE {quote_ident(name)} AS SELECT * FROM read_csv_auto({source}{options})"
-                )
-                return
-            except duckdb.Error as error:
-                last_error = error
-        # Last resort for files that are not UTF-8: read with pandas as Latin-1.
+        try:
+            self._read_csv(cur, path, name)
+            return
+        except duckdb.Error as error:
+            last_error = error
+        # Rows added by another program can end differently than the rows before them, and DuckDB
+        # refuses such a mix. A copy with even line ends keeps the column types the file had.
+        copy = path.with_name(f"{path.name}.tmp")
+        try:
+            with path.open("rb") as source, copy.open("wb") as target:
+                target.writelines(line[:-2] + b"\n" if line.endswith(b"\r\n") else line for line in source)
+            self._read_csv(cur, copy, name)
+            return
+        except (duckdb.Error, OSError):
+            pass
+        finally:
+            copy.unlink(missing_ok=True)
+        # Last resort: pandas accepts some files that DuckDB does not, but leaves dates as text.
         try:
             import pandas as pd
 
@@ -228,11 +241,30 @@ class QueryEngine:
         frame.columns = _clean_headers(list(frame.columns))
         self._create_from_frame(cur, name, frame)
 
+    def _read_csv(self, cur, path: Path, name: str) -> None:
+        """Tries the fast sniffer, then the whole file to settle column types, then text that is not UTF-8."""
+        last_error = None
+        for options in ("", ", sample_size=-1", ", sample_size=-1, encoding='latin-1'"):
+            try:
+                cur.execute(
+                    f"CREATE OR REPLACE TABLE {quote_ident(name)} AS "
+                    f"SELECT * FROM read_csv_auto({_literal(str(path))}{options})"
+                )
+                return
+            except duckdb.Error as error:
+                last_error = last_error or error
+        raise last_error
+
     def _load_excel(self, cur, path: Path, preferred: dict, taken: set[str]) -> list[LoadedTable]:
         import pandas as pd
 
         try:
-            sheets = pd.read_excel(path, sheet_name=None)
+            sheets = pd.read_excel(path, sheet_name=None, engine="openpyxl")
+        except (BadZipFile, KeyError) as error:
+            raise LoadError(
+                "This is not a readable .xlsx workbook. It may be damaged, password-protected or an older .xls file. "
+                "Open it in Excel and save it as .xlsx without a password."
+            ) from error
         except Exception as error:
             raise LoadError(f"The workbook could not be read: {_error_text(error)}") from error
 

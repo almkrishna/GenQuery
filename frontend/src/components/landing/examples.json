@@ -1,0 +1,96 @@
+{
+  "hero": {
+    "question": "Which categories earned the most revenue this year?",
+    "answer": "**Laptops** lead with **$1.69M**, almost four times Monitors in second place.",
+    "reading": "Revenue is quantity times unit price, less the discount.",
+    "form": "top",
+    "unit": "money",
+    "sql": "SELECT p.category,\n  SUM(o.quantity * o.unit_price\n    * (1 - o.discount_pct / 100)) AS revenue\nFROM orders o JOIN products p USING (product_id)\nWHERE YEAR(o.order_date) = 2026\nGROUP BY 1 ORDER BY 2 DESC LIMIT 5",
+    "rows": [
+      ["Laptops", 1693617],
+      ["Monitors", 437924],
+      ["Audio", 289762],
+      ["Tablets", 266941],
+      ["Smart Home", 226315]
+    ]
+  },
+  "questions": [
+    {
+      "question": "How have monthly orders changed?",
+      "answer": "Orders grow over the two years and jump at the end of each one. **November 2026** is the busiest month with **423** orders, up from 373 in November 2025.",
+      "reading": "Every order counts once, in the month it was placed.",
+      "form": "spread",
+      "unit": "orders",
+      "sql": "SELECT DATE_TRUNC('month', order_date) AS month, COUNT(*) AS orders\nFROM orders\nGROUP BY month\nORDER BY month",
+      "rows": [
+        ["2025-01-01", 158],
+        ["2025-02-01", 156],
+        ["2025-03-01", 195],
+        ["2025-04-01", 227],
+        ["2025-05-01", 239],
+        ["2025-06-01", 286],
+        ["2025-07-01", 196],
+        ["2025-08-01", 216],
+        ["2025-09-01", 256],
+        ["2025-10-01", 251],
+        ["2025-11-01", 373],
+        ["2025-12-01", 400],
+        ["2026-01-01", 215],
+        ["2026-02-01", 170],
+        ["2026-03-01", 247],
+        ["2026-04-01", 246],
+        ["2026-05-01", 293],
+        ["2026-06-01", 361],
+        ["2026-07-01", 262],
+        ["2026-08-01", 280],
+        ["2026-09-01", 275],
+        ["2026-10-01", 275],
+        ["2026-11-01", 423]
+      ]
+    },
+    {
+      "question": "How much does one customer spend in each segment?",
+      "answer": "An **Enterprise** customer spends **$64.7K** on average. That is more than four times a Small Business customer ($14.4K) and about seventeen times a Consumer ($3,907).",
+      "reading": "Orders and customers are matched by customer_id. Spending is quantity times unit price, less the discount, divided by the customers who ordered.",
+      "form": "top",
+      "unit": "money",
+      "sql": "SELECT c.segment,\n  SUM(o.quantity * o.unit_price * (1 - o.discount_pct / 100))\n    / COUNT(DISTINCT c.customer_id) AS spent_per_customer\nFROM orders o JOIN customers c USING (customer_id)\nGROUP BY c.segment\nORDER BY spent_per_customer DESC",
+      "rows": [
+        ["Enterprise", 64720],
+        ["Small Business", 14382],
+        ["Consumer", 3907]
+      ]
+    },
+    {
+      "question": "Which channel has the most returns?",
+      "answer": "**Online** orders come back most often, **5.3%** of them, just ahead of Store at 5.1%. Marketplace is lowest at 3.8%.",
+      "reading": "The share of each channel's orders that have the status Returned.",
+      "form": "top",
+      "unit": "percent",
+      "sql": "SELECT channel,\n  100 * COUNT(*) FILTER (WHERE status = 'Returned') / COUNT(*) AS returned_pct\nFROM orders\nGROUP BY channel\nORDER BY returned_pct DESC",
+      "rows": [
+        ["Online", 5.3],
+        ["Store", 5.1],
+        ["Marketplace", 3.8]
+      ]
+    },
+    {
+      "question": "Which states bring in the most revenue?",
+      "answer": "**NSW** leads with **$1.6M**, closely followed by VIC. Together with QLD they bring in more than two thirds of all revenue.",
+      "reading": "Orders and customers are matched by customer_id. Revenue is quantity times unit price, less the discount.",
+      "form": "top",
+      "unit": "money",
+      "sql": "SELECT c.state,\n  SUM(o.quantity * o.unit_price * (1 - o.discount_pct / 100)) AS revenue\nFROM orders o JOIN customers c USING (customer_id)\nGROUP BY c.state\nORDER BY revenue DESC",
+      "rows": [
+        ["NSW", 1624993],
+        ["VIC", 1561408],
+        ["QLD", 1206308],
+        ["SA", 587578],
+        ["WA", 508300],
+        ["ACT", 427277],
+        ["TAS", 144980],
+        ["NT", 62330]
+      ]
+    }
+  ]
+}

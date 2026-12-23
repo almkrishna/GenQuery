@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import re
+import time
 
 import pytest
 from fastapi.testclient import TestClient
 
+from backend.app import auth, catalog
 from backend.app.assistant import ChartPlan, SqlPlan
 from backend.app.config import load_settings
 from backend.app.llm import LLMError
@@ -74,20 +76,52 @@ def make_settings(tmp_path):
     return settings
 
 
+PASSWORD = "correct horse"
+
+
+def sign_up(client, username, password=PASSWORD):
+    """Creates an account; the client stays signed in as that person."""
+    response = client.post("/api/auth/signup", json={"username": username, "password": password})
+    assert response.status_code == 200, response.text
+    return client
+
+
+def wait_for_folder(client, timeout=15):
+    """Asks for the folder, as the interface keeps doing, until nothing in it is loading."""
+    deadline = time.monotonic() + timeout
+    while True:
+        files = {file["filename"]: file for file in client.get("/api/files").json()["files"]}
+        if all(file["status"] != "loading" for file in files.values()):
+            return files
+        assert time.monotonic() < deadline, files
+        time.sleep(0.02)
+
+
+@pytest.fixture(autouse=True)
+def no_waiting(monkeypatch):
+    """Hashing passwords is slow on purpose, and new files are left alone for a moment. Tests need neither."""
+    monkeypatch.setattr(auth, "_SCRYPT_COST", {"n": 2, "r": 8, "p": 1})
+    monkeypatch.setattr(catalog, "_SETTLE_SECONDS", 0)
+
+
 @pytest.fixture
 def llm():
     return StubLLM()
 
 
 @pytest.fixture
-def client(tmp_path, llm):
-    app = create_app(make_settings(tmp_path), llm=llm)
+def app(tmp_path, llm):
+    return create_app(make_settings(tmp_path), llm=llm)
+
+
+@pytest.fixture
+def client(app):
+    """A browser signed in as Ana, the first person to open the app."""
     with TestClient(app) as test_client:
-        yield test_client
+        yield sign_up(test_client, "Ana")
 
 
 @pytest.fixture
 def client_without_ai(tmp_path):
-    app = create_app(make_settings(tmp_path))
-    with TestClient(app) as test_client:
-        yield test_client
+    with TestClient(create_app(make_settings(tmp_path / "no-ai"))) as test_client:
+        yield sign_up(test_client, "Ana")

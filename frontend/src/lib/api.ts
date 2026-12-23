@@ -2,12 +2,23 @@ import type {
   AppConfig,
   CatalogReport,
   ChatEvent,
+  ColumnChart,
   Conversation,
   ConversationDetail,
   Dataset,
+  FolderState,
   Message,
+  PinnedAnswer,
   QueryPreview,
+  SessionState,
 } from "./types";
+
+let onSignedOut = () => {};
+
+/** Sets what happens when the server no longer knows who is asking, for example after a sign-in expired. */
+export function whenSignedOut(handler: () => void): void {
+  onSignedOut = handler;
+}
 
 /** Calls the backend and returns the JSON body, or throws an Error with the server's message. */
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -18,6 +29,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     throw new Error("Cannot reach the GenQuery server. Check that it is still running.");
   }
   if (!response.ok) {
+    if (response.status === 401 && !path.startsWith("/auth/")) onSignedOut();
     throw new Error(await errorText(response));
   }
   return response.json() as Promise<T>;
@@ -44,6 +56,19 @@ function json(method: string, body?: unknown): RequestInit {
 export const api = {
   config: () => request<AppConfig>("/config"),
 
+  session: () => request<SessionState>("/auth/session"),
+
+  signIn: (username: string, password: string) =>
+    request<SessionState>("/auth/login", json("POST", { username, password })),
+
+  signUp: (username: string, password: string) =>
+    request<SessionState>("/auth/signup", json("POST", { username, password })),
+
+  signOut: () => request<SessionState>("/auth/logout", json("POST")),
+
+  /** The data folder as it is now. Asking also makes the server load whatever is new or changed. */
+  files: () => request<FolderState>("/files"),
+
   datasets: () => request<Dataset[]>("/datasets"),
 
   upload(files: File[]) {
@@ -61,13 +86,27 @@ export const api = {
 
   preview: (datasetId: number, limit = 50) => request<QueryPreview>(`/datasets/${datasetId}/preview?limit=${limit}`),
 
-  conversations: () => request<Conversation[]>("/conversations"),
+  charts: (datasetId: number) => request<Record<string, ColumnChart>>(`/datasets/${datasetId}/charts`),
+
+  conversations: (search = "") => request<Conversation[]>(`/conversations?search=${encodeURIComponent(search)}`),
 
   conversation: (id: number) => request<ConversationDetail>(`/conversations/${id}`),
+
+  renameConversation: (id: number, title: string) =>
+    request<Conversation>(`/conversations/${id}`, json("PATCH", { title })),
 
   deleteConversation: (id: number) => request<{ ok: boolean }>(`/conversations/${id}`, json("DELETE")),
 
   runSql: (messageId: number, sql: string) => request<Message>(`/messages/${messageId}/run`, json("POST", { sql })),
+
+  refresh: (messageId: number) => request<Message>(`/messages/${messageId}/refresh`, json("POST")),
+
+  pin: (messageId: number, pinned: boolean) => request<Message>(`/messages/${messageId}/pin`, json("PUT", { pinned })),
+
+  pinned: () => request<PinnedAnswer[]>("/pinned"),
+
+  refreshPinned: () =>
+    request<{ pinned: PinnedAnswer[]; errors: { question: string; error: string }[] }>("/pinned/refresh", json("POST")),
 
   exportUrl: (messageId: number) => `/api/messages/${messageId}/export`,
 
@@ -92,6 +131,7 @@ export const api = {
       throw new Error("Cannot reach the GenQuery server. Check that it is still running.");
     }
     if (!response.ok || !response.body) {
+      if (response.status === 401) onSignedOut();
       throw new Error(await errorText(response));
     }
 

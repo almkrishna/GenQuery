@@ -2,10 +2,12 @@ import {
   ArrowRight,
   BarChart3,
   Code2,
-  Database,
+  Compass,
   FileSpreadsheet,
+  House,
   MessageSquareText,
   RefreshCw,
+  Send,
   ShieldCheck,
   SlidersHorizontal,
   Upload,
@@ -18,8 +20,10 @@ import { Link } from "react-router-dom";
 
 import { FluidCanvas } from "@/components/landing/FluidCanvas";
 import { HeroPreview } from "@/components/landing/HeroPreview";
+import { TryQuestion } from "@/components/landing/TryQuestion";
 import { Logo } from "@/components/ui/Logo";
 import { ScrambleText } from "@/components/ui/ScrambleText";
+import { useAuth } from "@/lib/auth";
 import { useConfig } from "@/lib/config";
 
 const STEPS: { icon: LucideIcon; title: string; body: string }[] = [
@@ -59,20 +63,41 @@ const FEATURES: { icon: LucideIcon; title: string; body: string; wide?: boolean 
   },
   {
     icon: RefreshCw,
-    title: "Metadata that stays current",
-    body: "Types, ranges, example values, empty cells and duplicates per file. One Sync button rewrites it all.",
+    title: "A folder that keeps itself current",
+    body: "Add files in the app or copy them into your data folder. New and changed files load on their own, and each one shows whether it is ready or what went wrong.",
     wide: true,
   },
   {
-    icon: Database,
-    title: "Your files stay with you",
-    body: "Queries run on your own machine with DuckDB. Only table descriptions and small result samples go to the AI model.",
+    icon: Compass,
+    title: "Explore before you ask",
+    body: "See what every column holds: common values, ranges, empty cells and duplicates. No AI involved.",
   },
   {
     icon: SlidersHorizontal,
     title: "Yours to tune",
     body: "The model, the limits and every prompt live in plain config files you can edit.",
     wide: true,
+  },
+];
+
+const DATA_FLOW: { icon: LucideIcon; title: string; points: string[] }[] = [
+  {
+    icon: House,
+    title: "Stays on the computer that runs GenQuery",
+    points: [
+      "Your files, with every row in them",
+      "The queries: DuckDB runs them right there",
+      "Accounts, chats and pinned answers",
+    ],
+  },
+  {
+    icon: Send,
+    title: "Goes to the AI model",
+    points: [
+      "Table and column names, types, value ranges and a few example values per column",
+      "Your question, with the last few questions and answers of the same chat",
+      "The first rows of each result (30 by default), so it can write the answer",
+    ],
   },
 ];
 
@@ -163,15 +188,20 @@ function Hero({ tagline }: { tagline: string }) {
 
 export default function Landing() {
   const { config } = useConfig();
+  const { session } = useAuth();
+  const signedOut = session !== null && session.user === null;
 
   return (
     <div className="relative bg-bg">
       <header className="fixed inset-x-4 top-4 z-30 mx-auto max-w-6xl">
         <nav className="glass flex items-center justify-between rounded-2xl px-4 py-2.5" aria-label="Main">
-          <Link to="/" aria-label={`${config.name} home`}>
+          <Link to="/" className="flex" aria-label={`${config.name} home`}>
             <Logo name={config.name} />
           </Link>
           <div className="flex items-center gap-1">
+            <a href="#try" className="btn btn-quiet btn-sm hidden md:inline-flex">
+              Try a question
+            </a>
             <a href="#how" className="btn btn-quiet btn-sm hidden sm:inline-flex">
               How it works
             </a>
@@ -179,7 +209,7 @@ export default function Landing() {
               Features
             </a>
             <Link to="/app" className="btn btn-primary btn-sm ml-2">
-              Open the workspace
+              {signedOut ? (session.first_run ? "Get started" : "Sign in") : "Open the workspace"}
             </Link>
           </div>
         </nav>
@@ -187,6 +217,17 @@ export default function Landing() {
 
       <main>
         <Hero tagline={config.tagline} />
+
+        <section id="try" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
+          <SectionHeading
+            eyebrow="See it work"
+            title="Try a question"
+            lead="Pick one to see its answer. The figures come from the sample data that is included."
+          />
+          <Reveal className="mt-14">
+            <TryQuestion />
+          </Reveal>
+        </section>
 
         <section id="how" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
           <SectionHeading
@@ -241,6 +282,37 @@ export default function Landing() {
                 {name}
               </span>
             ))}
+          </Reveal>
+        </section>
+
+        <section id="privacy" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-24">
+          <SectionHeading
+            eyebrow="Your data"
+            title="What stays, and what goes to the AI"
+            lead="The AI writes queries and answers. It never gets your files."
+          />
+          <div className="mt-14 grid gap-5 md:grid-cols-2">
+            {DATA_FLOW.map((side, index) => (
+              <Reveal key={side.title} delay={index * 0.08} className="glass rounded-3xl p-6">
+                <h3 className="flex items-center gap-3 text-lg font-semibold text-ink">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/[0.06] text-accent">
+                    <side.icon className="h-5 w-5" />
+                  </span>
+                  {side.title}
+                </h3>
+                <ul className="mt-5 flex flex-col divide-y divide-line text-sm text-ink-2">
+                  {side.points.map((point) => (
+                    <li key={point} className="py-3 first:pt-0 last:pb-0">
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="mx-auto mt-8 max-w-2xl text-center text-sm text-ink-2">
+            Exploring a table, refreshing an answer and running your own SQL do not use the AI at all. With a free Gemini
+            key, Google may use what is sent to improve its products, so keep sensitive data away from a free key.
           </Reveal>
         </section>
 

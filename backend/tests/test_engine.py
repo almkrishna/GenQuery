@@ -7,7 +7,7 @@ from backend.app.engine import LoadError, QueryEngine, QueryError, table_name_fo
 
 @pytest.fixture
 def engine(tmp_path):
-    engine = QueryEngine(tmp_path / "test.duckdb")
+    engine = QueryEngine(tmp_path / "test.duckdb", tmp_path)
     yield engine
     engine.close()
 
@@ -69,6 +69,31 @@ def test_query_errors_are_reported(engine, tmp_path):
         engine.run('SELECT missing_column FROM "sales_2025"', max_rows=10, timeout_seconds=10)
 
 
+def test_sql_can_only_read_files_in_its_own_folder(tmp_path):
+    own, other = tmp_path / "ann", tmp_path / "anna"  # one name starts with the other on purpose
+    own.mkdir()
+    other.mkdir()
+    write_csv(own)
+    secret = write_csv(other, "secret.csv").as_posix()
+    engine = QueryEngine(tmp_path / "ann.duckdb", own)
+    try:
+        engine.load_file(own / "Sales 2025.csv")
+        for sql in (
+            f"SELECT * FROM read_csv('{secret}')",
+            f"SELECT * FROM '{secret}'",
+            f"SELECT * FROM '{own.as_posix()}/../anna/secret.csv'",
+            f"COPY sales_2025 TO '{other.as_posix()}/copy.csv'",
+            f"ATTACH '{other.as_posix()}/other.duckdb'",
+            "SET enable_external_access = true",
+            "SET allowed_directories = []",
+        ):
+            with pytest.raises(QueryError):
+                engine.run(sql, max_rows=10, timeout_seconds=10)
+        assert sorted(path.name for path in other.iterdir()) == ["secret.csv"]
+    finally:
+        engine.close()
+
+
 def test_slow_queries_are_cancelled(engine):
     with pytest.raises(QueryError, match="cancelled"):
         engine.run("SELECT COUNT(*) FROM range(100000000000) a, range(1000) b", max_rows=10, timeout_seconds=0.5)
@@ -89,18 +114,40 @@ def test_excel_sheets_become_tables(engine, tmp_path):
     assert [table.table_name for table in again] == ["budget_plan", "budget_actual"]
 
 
+def test_rows_added_with_other_line_ends_keep_the_column_types(engine, tmp_path):
+    path = tmp_path / "log.csv"
+    path.write_bytes(b"day,amount,name\r\n" + b"2026-01-05,10,Ana\r\n" * 30)
+    engine.load_file(path)
+    before = [(column["name"], column["type"]) for column in engine.profile("log")["columns"]]
+
+    with path.open("ab") as handle:
+        handle.write('2026-02-01,20,"Zoë,\nLee"\n'.encode())
+    engine.load_file(path)
+    after = engine.profile("log")
+    assert [(column["name"], column["type"]) for column in after["columns"]] == before
+    assert after["row_count"] == 31
+    assert engine.run("SELECT day, amount, name FROM log WHERE amount = 20", 5, 10).rows == [["2026-02-01", 20, "Zoë,\nLee"]]
+    assert [entry.name for entry in tmp_path.glob("*.tmp")] == []
+
+
 def test_latin1_csv_still_loads(engine, tmp_path):
     path = tmp_path / "cafes.csv"
-    path.write_bytes("name,city\nCafé Olé,Zürich\n".encode("latin-1"))
+    path.write_bytes("name,city,opened\nCafé Olé,Zürich,2025-03-01\n".encode("latin-1"))
     (table,) = engine.load_file(path)
-    result = engine.run(f'SELECT name FROM "{table.table_name}"', max_rows=5, timeout_seconds=10)
-    assert result.rows == [["Café Olé"]]
+    result = engine.run(f'SELECT name, opened FROM "{table.table_name}"', max_rows=5, timeout_seconds=10)
+    assert result.rows == [["Café Olé", "2025-03-01"]]
+    assert result.columns[1]["kind"] == "date"
 
 
 def test_unreadable_file_raises_load_error(engine, tmp_path):
     path = tmp_path / "broken.parquet"
     path.write_text("this is not parquet", encoding="utf-8")
     with pytest.raises(LoadError):
+        engine.load_file(path)
+
+    path = tmp_path / "locked.xlsx"
+    path.write_bytes(bytes.fromhex("D0CF11E0A1B11AE1") + bytes(2000))  # how a password-protected workbook starts
+    with pytest.raises(LoadError, match="not a readable .xlsx workbook"):
         engine.load_file(path)
 
 

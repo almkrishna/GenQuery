@@ -9,6 +9,10 @@ app:
   port: 8000
   open_browser: true                # open the app in the browser when it starts
 
+auth:
+  allow_signup: true                # false = no new accounts once the first one exists
+  session_days: 30                  # how long people stay signed in
+
 llm:
   provider: gemini
   # Free-tier options at the time of writing: gemini-3.5-flash-lite (highest daily
@@ -22,13 +26,13 @@ llm:
   history_turns: 4                  # earlier questions sent along so follow-ups keep context
 
 storage:
-  # App data: file list, metadata and chat history. SQLite needs no setup.
+  # App data: accounts, file list, metadata and chat history. SQLite needs no setup.
   # To move to hosted Postgres later, put the connection string here, for example
   # postgresql+psycopg://user:password@host/dbname  (and pip install "psycopg[binary]")
   database_url: sqlite:///data/genquery.db
 
 data:
-  dir: data                         # uploads and local databases live here
+  dir: data                         # each person's files (uploads/<name>) and the local databases live here
   max_upload_mb: 100
   allowed_extensions: [.csv, .tsv, .xlsx, .parquet]
 

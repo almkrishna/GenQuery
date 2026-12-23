@@ -50,6 +50,42 @@ export interface Dataset {
   synced_at: string;
 }
 
+/** Who is signed in, and whether this visit can create an account. */
+export interface SessionState {
+  user: { id: number; username: string } | null;
+  /** True until the first account exists. */
+  first_run: boolean;
+  allow_signup: boolean;
+}
+
+export type FileStatus = "ready" | "loading" | "error";
+
+/** A file in the person's data folder. */
+export interface DataFile {
+  filename: string;
+  size: number;
+  modified_at: string;
+  loaded_at: string | null;
+  status: FileStatus;
+  error: string | null;
+  tables: { sheet: string | null; table_name: string; row_count: number }[];
+}
+
+export interface FolderState {
+  folder: string;
+  /** Changes whenever the tables do. */
+  revision: string;
+  files: DataFile[];
+}
+
+/** What a column holds, drawn on the Explore page. */
+export interface ColumnChart {
+  form: "top" | "spread" | "none";
+  bars: { label: string; count: number }[];
+  others: { values: number; count: number } | null;
+  note: string | null;
+}
+
 export interface CatalogReport {
   datasets: Dataset[];
   loaded: string[];
@@ -77,8 +113,17 @@ export interface Message {
   truncated: boolean;
   edited: boolean;
   elapsed_ms: number;
+  pinned_at: string | null;
+  refreshed_at: string | null;
+  /** The rows changed in a refresh, so the written answer describes earlier data. */
+  summary_outdated: boolean;
   created_at: string;
 }
+
+export type PinnedAnswer = Pick<
+  Message,
+  "id" | "conversation_id" | "question" | "pinned_at" | "refreshed_at" | "created_at"
+>;
 
 export interface Conversation {
   id: number;

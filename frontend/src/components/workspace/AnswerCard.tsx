@@ -10,16 +10,21 @@ import {
   LineChart,
   LoaderCircle,
   PieChart,
+  Pin,
+  RefreshCw,
   ScatterChart,
   Table2,
   TriangleAlert,
   type LucideIcon,
 } from "lucide-react";
-import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 
+import { Rich } from "@/components/ui/Rich";
 import { ScrambleText } from "@/components/ui/ScrambleText";
 import { api } from "@/lib/api";
-import { cn, formatDuration, formatNumber, plural } from "@/lib/format";
+import { useChat } from "@/lib/chat";
+import { useFiles } from "@/lib/files";
+import { cn, formatDuration, formatNumber, plural, timeAgo } from "@/lib/format";
 import type { Cell, ChartSpec, ChartType, Dataset, Message, PendingAnswer, ResultColumn } from "@/lib/types";
 
 import { CHART_LABELS, chartOptions, ResultChart } from "./ResultChart";
@@ -35,24 +40,6 @@ const CHART_ICONS: Record<ChartType, LucideIcon> = {
   kpi: Hash,
   none: Table2,
 };
-
-/** Renders text with **bold** spans, which is the only markup the answer prompt asks for. */
-function Rich({ text }: { text: string }) {
-  const parts = text.split(/\*\*(.+?)\*\*/g);
-  return (
-    <>
-      {parts.map((part, index) =>
-        index % 2 === 1 ? (
-          <strong key={index} className="font-semibold text-ink">
-            {part}
-          </strong>
-        ) : (
-          <Fragment key={index}>{part}</Fragment>
-        ),
-      )}
-    </>
-  );
-}
 
 export function QuestionBubble({ text }: { text: string }) {
   return (
@@ -168,15 +155,11 @@ function StatusNote({ icon: Icon, tone, children }: { icon: LucideIcon; tone: st
   );
 }
 
-interface AnswerCardProps {
-  message: Message;
-  datasets: Dataset[];
-  onRun: (messageId: number, sql: string) => Promise<void>;
-}
-
 /** A stored answer: what was understood, the written answer, and the result views. */
-export function AnswerCard({ message, datasets, onRun }: AnswerCardProps) {
-  const run = (sql: string) => onRun(message.id, sql);
+export function AnswerCard({ message }: { message: Message }) {
+  const { rerun } = useChat();
+  const { datasets } = useFiles();
+  const run = (sql: string) => rerun(message.id, sql);
 
   if (message.status === "clarify") {
     return (
@@ -221,6 +204,12 @@ export function AnswerCard({ message, datasets, onRun }: AnswerCardProps) {
       <p className="text-[0.98rem] leading-relaxed text-ink-2">
         <Rich text={message.summary} />
       </p>
+      {message.summary_outdated ? (
+        <p className="mt-2 flex items-start gap-2 text-sm text-ink-2">
+          <Info className="mt-0.5 h-4 w-4 shrink-0 text-warn" />
+          The data has changed since this was written. The chart and table below are up to date.
+        </p>
+      ) : null}
       {message.explanation ? <p className="mt-2 text-sm text-ink-3">How this was read: {message.explanation}</p> : null}
 
       <ResultViews
@@ -239,16 +228,55 @@ export function AnswerCard({ message, datasets, onRun }: AnswerCardProps) {
                   : plural(total, "row")}
               </span>
               <span>{formatDuration(message.elapsed_ms)}</span>
+              {message.refreshed_at ? <span>Refreshed {timeAgo(message.refreshed_at)}</span> : null}
               {message.edited ? <span className="chip">Edited query</span> : null}
             </span>
-            <a href={api.exportUrl(message.id)} download className="btn btn-quiet btn-sm">
-              <Download className="h-3.5 w-3.5" />
-              Export CSV
-            </a>
+            <AnswerActions message={message} />
           </div>
         }
       />
     </article>
+  );
+}
+
+function AnswerActions({ message }: { message: Message }) {
+  const { pin, refresh } = useChat();
+  const [refreshing, setRefreshing] = useState(false);
+  const pinned = message.pinned_at !== null;
+
+  const onRefresh = async () => {
+    setRefreshing(true);
+    await refresh(message.id);
+    setRefreshing(false);
+  };
+
+  return (
+    <span className="flex flex-wrap gap-1">
+      <button
+        type="button"
+        className={cn("btn btn-quiet btn-sm", pinned && "text-accent")}
+        aria-pressed={pinned}
+        onClick={() => pin(message.id, !pinned)}
+        title={pinned ? "Take this answer off the Pinned list" : "Keep this answer on the Pinned list"}
+      >
+        <Pin className={cn("h-3.5 w-3.5", pinned && "fill-current")} />
+        {pinned ? "Pinned" : "Pin"}
+      </button>
+      <button
+        type="button"
+        className="btn btn-quiet btn-sm"
+        onClick={onRefresh}
+        disabled={refreshing}
+        title="Update the chart and table with the latest data. The AI is not used."
+      >
+        <RefreshCw className={cn("h-3.5 w-3.5", refreshing && "animate-spin")} />
+        Refresh
+      </button>
+      <a href={api.exportUrl(message.id)} download className="btn btn-quiet btn-sm">
+        <Download className="h-3.5 w-3.5" />
+        Export CSV
+      </a>
+    </span>
   );
 }
 

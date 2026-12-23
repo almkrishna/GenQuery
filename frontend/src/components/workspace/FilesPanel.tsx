@@ -1,118 +1,61 @@
-import { Eye, FileSpreadsheet, LoaderCircle, Plus, RefreshCw, Sparkles, Trash2, UploadCloud } from "lucide-react";
-import { useRef, useState, type DragEvent } from "react";
+import { Eye, FileSpreadsheet, Sparkles, Trash2 } from "lucide-react";
+import { useState } from "react";
 
-import { ConfirmDialog } from "@/components/ui/Dialog";
-import { cn, formatBytes, plural, timeAgo } from "@/lib/format";
-import type { AppConfig, Dataset } from "@/lib/types";
+import { Dropzone } from "@/components/files/Dropzone";
+import { DeleteFileDialog, SyncButton } from "@/components/files/FileActions";
+import { FileStatus } from "@/components/files/FileStatus";
+import { useFiles } from "@/lib/files";
+import { formatBytes, plural, timeAgo } from "@/lib/format";
+import type { Dataset } from "@/lib/types";
 
-export type FilesBusy = "upload" | "sync" | "samples" | null;
+/** Your tables in a compact list, for adding and checking files without leaving the chat. */
+export function FilesPanel({ onOpen }: { onOpen: (dataset: Dataset) => void }) {
+  const { folder, datasets, busy } = useFiles();
+  const [deleting, setDeleting] = useState<string | null>(null);
+  const withoutTables = folder.files.filter((file) => file.tables.length === 0 && file.status !== "ready");
 
-interface DropzoneProps {
-  config: AppConfig;
-  busy: FilesBusy;
-  onFiles: (files: File[]) => void;
-  /** Larger version for the empty workspace. */
-  large?: boolean;
-}
-
-/** Drop files here, or click to pick them. */
-export function Dropzone({ config, busy, onFiles, large = false }: DropzoneProps) {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [over, setOver] = useState(false);
-  const types = config.limits.allowed_extensions;
-
-  const drop = (event: DragEvent) => {
-    event.preventDefault();
-    setOver(false);
-    const files = [...event.dataTransfer.files];
-    if (files.length > 0) onFiles(files);
-  };
-
-  return (
-    <div
-      onDragOver={(event) => {
-        event.preventDefault();
-        setOver(true);
-      }}
-      onDragLeave={() => setOver(false)}
-      onDrop={drop}
-      className={cn(
-        "rounded-2xl border border-dashed text-center transition-colors duration-200",
-        large ? "px-6 py-10" : "px-4 py-5",
-        over ? "border-accent bg-accent/10" : "border-line-2 bg-white/[0.025] hover:border-accent/60",
-      )}
+  const deleteButton = (filename: string) => (
+    <button
+      type="button"
+      className="btn btn-quiet btn-sm btn-icon hover:text-bad"
+      onClick={() => setDeleting(filename)}
+      disabled={busy !== null}
+      aria-label={`Delete ${filename}`}
+      title="Delete this file"
     >
-      <input
-        ref={inputRef}
-        type="file"
-        multiple
-        accept={types.join(",")}
-        className="sr-only"
-        aria-label="Choose data files"
-        onChange={(event) => {
-          const files = [...(event.target.files ?? [])];
-          if (files.length > 0) onFiles(files);
-          event.target.value = ""; // so the same file can be picked again
-        }}
-      />
-      {busy === "upload" ? (
-        <LoaderCircle className={cn("mx-auto animate-spin text-accent", large ? "h-9 w-9" : "h-6 w-6")} />
-      ) : (
-        <UploadCloud className={cn("mx-auto text-accent", large ? "h-9 w-9" : "h-6 w-6")} />
-      )}
-      <p className={cn("mt-2 font-medium text-ink", large ? "text-base" : "text-sm")}>
-        {busy === "upload" ? "Reading your files" : "Drop files here"}
-      </p>
-      <p className="mt-0.5 text-xs text-ink-3">
-        {types.map((type) => type.replace(".", "").toUpperCase()).join(", ")} · up to {config.limits.max_upload_mb} MB each
-      </p>
-      <button
-        type="button"
-        className={cn("btn btn-ghost mt-3", !large && "btn-sm")}
-        onClick={() => inputRef.current?.click()}
-        disabled={busy !== null}
-      >
-        <Plus className="h-4 w-4" />
-        Choose files
-      </button>
-    </div>
+      <Trash2 className="h-3.5 w-3.5" />
+    </button>
   );
-}
-
-interface FilesPanelProps {
-  config: AppConfig;
-  datasets: Dataset[];
-  busy: FilesBusy;
-  onFiles: (files: File[]) => void;
-  onSync: () => void;
-  onDelete: (filename: string) => void;
-  onOpen: (dataset: Dataset) => void;
-}
-
-/** The list of uploaded files with add, delete and sync. */
-export function FilesPanel({ config, datasets, busy, onFiles, onSync, onDelete, onOpen }: FilesPanelProps) {
-  const [removing, setRemoving] = useState<Dataset | null>(null);
-  const sharedTables = removing ? datasets.filter((dataset) => dataset.filename === removing.filename).length : 0;
 
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <Dropzone config={config} busy={busy} onFiles={onFiles} />
+      <Dropzone />
 
       <div className="flex items-center justify-between gap-2">
         <p className="text-xs text-ink-3">{datasets.length === 0 ? "No tables yet" : plural(datasets.length, "table")}</p>
-        <button
-          type="button"
-          className="btn btn-ghost btn-sm"
-          onClick={onSync}
-          disabled={busy !== null}
-          title="Re-read every file in the folder and rewrite all metadata"
-        >
-          <RefreshCw className={cn("h-3.5 w-3.5", busy === "sync" && "animate-spin")} />
-          {busy === "sync" ? "Syncing" : "Sync"}
-        </button>
+        <SyncButton />
       </div>
 
       <ul className="-mr-2 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-2">
+        {withoutTables.map((file) => (
+          <li key={file.filename} className="glass-soft rounded-2xl p-3">
+            <div className="flex items-start justify-between gap-2">
+              <p className="min-w-0 truncate text-sm font-medium text-ink" title={file.filename}>
+                {file.filename}
+              </p>
+              {file.status === "error" ? deleteButton(file.filename) : null}
+            </div>
+            <div className="text-xs">
+              <FileStatus status={file.status} />
+              {file.error ? (
+                <p className="mt-1 line-clamp-3 break-words text-ink-3" title={file.error}>
+                  {file.error}
+                </p>
+              ) : null}
+            </div>
+          </li>
+        ))}
+
         {datasets.map((dataset) => (
           <li key={dataset.id} className="glass-soft rounded-2xl p-3">
             <div className="flex items-start gap-2.5">
@@ -146,40 +89,20 @@ export function FilesPanel({ config, datasets, busy, onFiles, onSync, onDelete, 
             </div>
 
             <div className="mt-2.5 flex items-center justify-between">
-              <span className="text-[0.7rem] text-ink-3">Synced {timeAgo(dataset.synced_at)}</span>
+              <span className="text-[0.7rem] text-ink-3">Updated {timeAgo(dataset.synced_at)}</span>
               <span className="flex gap-1">
                 <button type="button" className="btn btn-quiet btn-sm" onClick={() => onOpen(dataset)}>
                   <Eye className="h-3.5 w-3.5" />
                   Details
                 </button>
-                <button
-                  type="button"
-                  className="btn btn-quiet btn-sm btn-icon hover:text-bad"
-                  onClick={() => setRemoving(dataset)}
-                  disabled={busy !== null}
-                  aria-label={`Delete ${dataset.filename}`}
-                  title="Delete this file"
-                >
-                  <Trash2 className="h-3.5 w-3.5" />
-                </button>
+                {deleteButton(dataset.filename)}
               </span>
             </div>
           </li>
         ))}
       </ul>
 
-      <ConfirmDialog
-        open={removing !== null}
-        onOpenChange={(open) => !open && setRemoving(null)}
-        title={`Delete ${removing?.filename ?? "file"}?`}
-        description={
-          sharedTables > 1
-            ? `This removes the file and all ${sharedTables} tables loaded from it. Earlier answers stay in your chats, but their queries will no longer run.`
-            : "This removes the file and its table. Earlier answers stay in your chats, but their queries will no longer run."
-        }
-        confirmLabel="Delete file"
-        onConfirm={() => removing && onDelete(removing.filename)}
-      />
+      <DeleteFileDialog filename={deleting} onClose={() => setDeleting(null)} />
     </div>
   );
 }

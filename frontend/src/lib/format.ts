@@ -89,6 +89,18 @@ export function formatBytes(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 }
 
+/** 0%, <0.1%, 2.4%, 37% */
+export function formatShare(part: number, whole: number): string {
+  if (part <= 0 || whole <= 0) return "0%";
+  const percent = (part / whole) * 100;
+  if (percent < 0.1) return "<0.1%";
+  return `${percent < 10 ? Number(percent.toFixed(1)) : Math.round(percent)}%`;
+}
+
+export function errorMessage(reason: unknown): string {
+  return reason instanceof Error ? reason.message : "Something went wrong.";
+}
+
 export function plural(count: number, word: string): string {
   return `${formatNumber(count)} ${word}${count === 1 ? "" : "s"}`;
 }

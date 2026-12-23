@@ -1,16 +1,14 @@
 import { Check, Sparkles } from "lucide-react";
 
-// An illustration of an answer card. The figures are examples, not live data.
-const BARS = [
-  { label: "Laptops", value: "$1.42M", width: 100 },
-  { label: "Monitors", value: "$612K", width: 43 },
-  { label: "Tablets", value: "$488K", width: 34 },
-  { label: "Smart Home", value: "$371K", width: 26 },
-  { label: "Audio", value: "$296K", width: 21 },
-];
+import { TopBars } from "@/components/charts/MiniCharts";
+import { Rich } from "@/components/ui/Rich";
+
+import { exampleBars, FORMATS, HERO } from "./examples";
+import { SqlText } from "./SqlText";
 
 const STEPS = ["Reading your tables", "Writing the query", "Running the query"];
 
+/** An illustration of an answer card, filled with figures from the sample data. */
 export function HeroPreview() {
   return (
     <div aria-hidden="true" className="glass w-full max-w-md rounded-3xl p-5 text-left select-none">
@@ -27,7 +25,7 @@ export function HeroPreview() {
       </div>
 
       <p className="ml-auto w-fit max-w-[85%] rounded-2xl rounded-br-md bg-accent/20 px-3.5 py-2 text-sm text-ink">
-        Which categories earned the most revenue this year?
+        {HERO.question}
       </p>
 
       <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-2">
@@ -40,27 +38,15 @@ export function HeroPreview() {
       </ul>
 
       <p className="mt-4 text-sm leading-relaxed text-ink">
-        <strong className="font-semibold">Laptops</strong> lead with <strong className="font-semibold">$1.42M</strong>,
-        more than double Monitors in second place.
+        <Rich text={HERO.answer} />
       </p>
 
-      <div className="data-surface mt-4 space-y-2.5 rounded-2xl p-4">
-        {BARS.map((bar) => (
-          <div key={bar.label} className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.2rem] items-center gap-3 text-xs">
-            <span className="truncate text-ink-2">{bar.label}</span>
-            <span className="h-2.5 rounded-r-[4px] bg-[#338ced]" style={{ width: `${bar.width}%` }} />
-            <span className="text-right text-ink tabular-nums">{bar.value}</span>
-          </div>
-        ))}
+      <div className="data-surface mt-4 rounded-2xl p-4">
+        <TopBars bars={exampleBars(HERO)} format={FORMATS[HERO.unit]} />
       </div>
 
       <pre className="data-surface mt-3 overflow-hidden rounded-2xl p-4 font-mono text-[0.7rem] leading-relaxed whitespace-pre-wrap text-ink-2">
-        <span className="text-accent">SELECT</span> p.category, <span className="text-accent-3">SUM</span>(o.quantity * o.unit_price)
-        {"\n"}
-        <span className="text-accent">FROM</span> orders o <span className="text-accent">JOIN</span> products p{" "}
-        <span className="text-accent">USING</span> (product_id){"\n"}
-        <span className="text-accent">GROUP BY</span> 1 <span className="text-accent">ORDER BY</span> 2{" "}
-        <span className="text-accent">DESC</span>
+        <SqlText sql={HERO.sql} />
       </pre>
     </div>
   );

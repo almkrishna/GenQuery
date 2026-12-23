@@ -2,8 +2,14 @@ import { useId } from "react";
 
 import { cn } from "@/lib/format";
 
+interface LogoProps {
+  name: string;
+  className?: string;
+  nameClassName?: string;
+}
+
 /** The bar-chart mark next to the app name. */
-export function Logo({ name, className }: { name: string; className?: string }) {
+export function Logo({ name, className, nameClassName }: LogoProps) {
   const gradientId = useId();
   return (
     <span className={cn("inline-flex items-center gap-2.5 font-display text-[1.05rem] font-semibold tracking-tight", className)}>
@@ -23,7 +29,7 @@ export function Logo({ name, className }: { name: string; className?: string }) 
           fill="none"
         />
       </svg>
-      {name}
+      <span className={nameClassName}>{name}</span>
     </span>
   );
 }

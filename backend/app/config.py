@@ -20,6 +20,11 @@ class AppSettings(BaseModel):
     open_browser: bool = True
 
 
+class AuthSettings(BaseModel):
+    allow_signup: bool = True
+    session_days: int = 30
+
+
 class LLMSettings(BaseModel):
     provider: str = "gemini"
     model: str = "gemini-3.5-flash-lite"
@@ -56,6 +61,7 @@ class MetadataSettings(BaseModel):
 class Settings(BaseModel):
     root: Path = ROOT
     app: AppSettings = AppSettings()
+    auth: AuthSettings = AuthSettings()
     llm: LLMSettings = LLMSettings()
     storage: StorageSettings = StorageSettings()
     data: DataSettings = DataSettings()
@@ -71,11 +77,13 @@ class Settings(BaseModel):
 
     @property
     def upload_dir(self) -> Path:
+        """Holds one folder of data files per person."""
         return self.data_dir / "uploads"
 
     @property
-    def duckdb_path(self) -> Path:
-        return self.data_dir / "genquery.duckdb"
+    def tables_dir(self) -> Path:
+        """Holds one DuckDB file per person."""
+        return self.data_dir / "tables"
 
     @property
     def sample_dir(self) -> Path:

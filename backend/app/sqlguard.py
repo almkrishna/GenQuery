@@ -6,6 +6,8 @@ validate_select() before it reaches DuckDB.
 
 from __future__ import annotations
 
+import re
+
 import sqlglot
 from sqlglot import exp
 from sqlglot.errors import SqlglotError
@@ -74,6 +76,10 @@ def validate_select(sql: str, allowed_tables: set[str] | list[str]) -> str:
 
     known = {name.lower() for name in allowed_tables}
     cte_names = {cte.alias_or_name.lower() for cte in statement.find_all(exp.CTE)}
+    for name in cte_names:
+        # Outside its own WITH, DuckDB would take a name such as "other.csv" for a file and read it.
+        if not re.fullmatch(r"[\w ]+", name):
+            raise SQLValidationError(f'The name "{name}" is not allowed in WITH; use letters, numbers and underscores.')
 
     for table in statement.find_all(exp.Table):
         source = table.this
