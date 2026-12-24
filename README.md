@@ -37,7 +37,7 @@ Answers need a Gemini API key. Files can be added and explored without one, on t
 3. Paste the key after `GEMINI_API_KEY=` and save.
 4. Start GenQuery again.
 
-Keep `.env` private. It is never uploaded to GitHub or packed into a zip. Use your own key: free quotas are per Google project, so a shared key shares its daily limit.
+Keep `.env` private. It is never uploaded to GitHub. Use your own key: free quotas are per Google project, so a shared key shares its daily limit.
 
 ### 4. Check that it works
 
@@ -176,7 +176,7 @@ config/             settings.yaml and prompts.yaml
 frontend/           the interface (React); frontend/dist is the built version
 sample_data/        the sample retail tables
 test_data/          a test file and its answer key
-scripts/            make_zip.py, generate_sample_data.py, generate_test_data.py
+scripts/            generate_sample_data.py, generate_test_data.py
 data/               created on first start: uploads/<username> and the local databases
 ```
 
@@ -201,25 +201,6 @@ npm run build      # writes the new frontend/dist
 ```
 
 The tests use a scripted stand-in for the AI model, so they need no key and make no AI calls.
-
-## Share it as a zip
-
-For someone who does not use GitHub:
-
-```
-.venv\Scripts\python scripts/make_zip.py
-```
-
-This writes `release/GenQuery.zip` (under 1 MB) with the code, config, sample and test data and built interface. It leaves out your `.env`, your uploaded files and chats, and installed packages. Run it again after any change, so the zip is current.
-
-Send the zip any way you send files: email attachment, Google Drive, OneDrive, a USB stick. The person who receives it:
-
-1. Installs Python 3.11 or newer, if they do not have it.
-2. Unzips the file anywhere and opens the `GenQuery` folder.
-3. Runs `start.bat` (Windows) or `bash start.sh` (macOS / Linux). The first start installs the packages and creates `.env`.
-4. Pastes their own key into `.env` after `GEMINI_API_KEY=`, saves, and starts it again.
-
-The same steps move GenQuery to another folder or another computer of your own. Copy your `.env` across by hand if you want to keep using the same key there.
 
 ## If something goes wrong
 
