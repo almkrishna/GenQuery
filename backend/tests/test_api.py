@@ -3,6 +3,8 @@
 import json
 from pathlib import Path
 
+from backend.app.storage import Database
+
 SAMPLES = Path(__file__).resolve().parents[2] / "sample_data"
 
 REVENUE_BY_CATEGORY = """
@@ -255,3 +257,11 @@ def test_chats_can_be_searched_and_renamed(client, llm):
     assert renamed["title"] == "Order counts" and found("order counts") == [first["id"]]
     assert client.patch(f"/api/conversations/{first['id']}", json={"title": "  "}).status_code == 400
     assert client.patch("/api/conversations/999", json={"title": "x"}).status_code == 404
+
+
+def test_a_slow_save_is_waited_for(app):
+    """On a busy computer one save can take seconds. Everything else waits for it instead of failing."""
+    database = Database(app.state.settings.database_url)
+    with database.engine.connect() as connection:
+        assert connection.exec_driver_sql("PRAGMA busy_timeout").scalar() == 30_000  # milliseconds
+    database.close()

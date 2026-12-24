@@ -200,6 +200,7 @@ class Database:
         connect_args = {}
         if url.startswith("sqlite"):
             connect_args["check_same_thread"] = False
+            connect_args["timeout"] = 30  # seconds to wait for another save; on a busy computer one can take a while
             path = url.split("sqlite:///", 1)[-1]
             if path and path != ":memory:":
                 Path(path).parent.mkdir(parents=True, exist_ok=True)
