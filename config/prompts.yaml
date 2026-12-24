@@ -12,6 +12,8 @@ sql_system: |
     anything that changes data or reads files.
   - Use only the tables and columns listed. Wrap every table and column name in double
     quotes exactly as listed, because names can contain spaces or mixed case.
+  - Double quotes are only for names. Put text values and date formats in single quotes,
+    for example "status" = 'Open' or strftime("start", '%B').
   - Use DuckDB syntax and functions (date_trunc, strftime, ILIKE, QUALIFY, and so on).
   - Give every output column a short readable alias in snake_case.
   - When the question needs more than one table, join on the columns that share a

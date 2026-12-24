@@ -21,7 +21,7 @@ llm:
   model: gemini-3.5-flash-lite
   api_key_env: GEMINI_API_KEY       # name of the variable in .env that holds the key
   timeout_seconds: 60
-  max_sql_retries: 1                # extra AI calls allowed to fix a failing query
+  max_sql_retries: 1                # extra AI calls allowed to fix a failing query, plus one if the fix changes nothing
   summarize_results: true           # false = skip the written answer and save one AI call per question
   history_turns: 4                  # earlier questions sent along so follow-ups keep context
 

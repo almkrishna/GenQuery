@@ -112,7 +112,7 @@ def test_failing_query_is_retried_once(client, llm):
     assert "Your previous query failed" in llm.calls[-2][1]
 
     # Two failures in a row end with an error that keeps the SQL for the user to fix.
-    llm.queue("DROP TABLE orders")
+    llm.queue("DELETE FROM orders")
     llm.queue("DROP TABLE orders")
     events = ask(client, "Delete everything")
     message = events[-1]["message"]
@@ -120,6 +120,27 @@ def test_failing_query_is_retried_once(client, llm):
     assert "Only SELECT" in message["error"]
     assert message["sql"] == "DROP TABLE orders"
     assert client.get("/api/datasets").json()[0]["row_count"] == 6000
+
+
+def test_a_fix_that_changes_nothing_gets_one_more_try(client, llm):
+    upload_samples(client, ["orders.csv"])
+    wrong = 'SELECT COUNT(*) AS n FROM "orders" WHERE strftime("%Y", "order_date") = \'2026\''
+    llm.queue(wrong)
+    llm.queue(wrong.replace(" WHERE", "\nWHERE"))  # the same query, only laid out differently
+    llm.queue('SELECT COUNT(*) AS n FROM "orders" WHERE strftime("order_date", \'%Y\') = \'2026\'')
+    events = ask(client, "How many orders in 2026?")
+    assert events[-1]["message"]["status"] == "answer"
+    first, second, third = [prompt for name, prompt in llm.calls if name == "SqlPlan"]
+    assert "Your previous query failed" not in first
+    assert "Your previous query failed" in second and "You sent the same query again" not in second
+    assert "You sent the same query again" in third
+
+    # It happens once: the third time the same query fails, the error is shown.
+    for _ in range(3):
+        llm.queue(wrong)
+    message = ask(client, "How many orders in 2026?")[-1]["message"]
+    assert message["status"] == "error" and message["sql"] == wrong
+    assert not llm.plans
 
 
 def test_clarify_and_failures_are_stored_as_messages(client, llm):

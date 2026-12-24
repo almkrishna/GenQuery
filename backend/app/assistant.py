@@ -30,6 +30,11 @@ STEP_LABELS = {
     "summary": "Writing the answer",
 }
 
+SAME_QUERY_HINT = (
+    "You sent the same query again, so it failed again. Change the part the error points to. "
+    "Double quotes are only for table and column names; text and date formats need single quotes.\n"
+)
+
 
 _MAX_TITLE = 120  # longest name a chat can be given
 
@@ -136,7 +141,8 @@ class Assistant:
         system = self.settings.prompt("sql_system")
 
         yield _step("sql")
-        feedback, attempt = "", 0
+        feedback, attempt, previous = "", 0, ""
+        allowed = self.settings.llm.max_sql_retries
         while True:
             prompt = self.settings.prompt(
                 "sql_user", schema=schema, history=history, question=question, feedback=feedback
@@ -161,7 +167,10 @@ class Assistant:
                 result = self.engine.run(sql, self.settings.query.max_result_rows, self.settings.query.timeout_seconds)
                 break
             except (SQLValidationError, QueryError) as error:
-                if attempt >= self.settings.llm.max_sql_retries:
+                repeated = attempt > 0 and sql.split() == previous.split()
+                if repeated and attempt == self.settings.llm.max_sql_retries:
+                    allowed += 1  # nothing was fixed, so that try does not count; this can happen once
+                if attempt >= allowed:
                     yield from finish(
                         status="error",
                         sql=sql,
@@ -170,8 +179,10 @@ class Assistant:
                     )
                     return
                 attempt += 1
+                previous = sql
                 feedback = (
                     "Your previous query failed. Write a corrected query.\n"
+                    f"{SAME_QUERY_HINT if repeated else ''}"
                     f"Previous query:\n{sql}\n\nError:\n{error}"
                 )
                 yield _step("fix")
